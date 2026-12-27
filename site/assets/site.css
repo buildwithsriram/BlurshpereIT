@@ -241,6 +241,20 @@ footer li a{display:inline-block;padding:.4rem 0;color:#fff;transition:color .2s
 .cta .wrap{align-items:flex-end;min-height:39rem}.cta .photo::after{background:linear-gradient(rgba(16,28,58,.1),rgba(16,28,58,.94) 64%)}
 .form .half{grid-column:1/-1}dl div{grid-template-columns:6rem 1fr}
 }
+/* phones: one calm opening screen */
+@media(max-width:620px){
+.topbar{display:none}.on-photo .top{top:12px}
+.hero>.photo{position:absolute;inset:0;height:auto}.hero>.photo img{object-position:76% 0}
+.hero>.photo::after{background:linear-gradient(rgba(16,28,58,.5),rgba(16,28,58,.05) 18%,rgba(16,28,58,.2) 32%,rgba(16,28,58,.62) 48%,rgba(16,28,58,.92) 66%,var(--navy) 84%)}
+.hero>.wrap{min-height:max(100svh,36rem);justify-content:flex-end;margin-top:0;padding:16rem 0 1.5rem}
+.hero .tag,.hero .quick{display:none}
+.hero h1{font-size:clamp(1.95rem,9.2vw,2.4rem);line-height:1.08}
+.hero .lead{margin:.9rem 0 1.4rem;font-size:1rem;line-height:1.5}
+.hero .acts,.top-line .acts{flex-direction:column;gap:.35rem}
+.hero .acts .btn+.btn,.top-line .acts .btn+.btn{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top-line .ip{display:none}
+}
+@media(max-width:620px) and (max-height:700px){.hero>.wrap{min-height:max(100svh,30rem);padding:10.5rem 0 1rem}.hero>.photo img{object-position:66% 0}.hero h1{font-size:clamp(1.75rem,8.6vw,2.1rem)}.hero .lead{margin:.7rem 0 1rem;font-size:.9375rem}.hero>.photo::after{background:linear-gradient(rgba(16,28,58,.5),rgba(16,28,58,.25) 20%,rgba(16,28,58,.7) 42%,var(--navy) 80%)}}
 @media(max-width:360px){.fill{font-size:2.05rem}.stage svg{width:4.8rem}h1{font-size:2.1rem!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,.acc details::details-content{animation:none!important;transition:none!important;transition-delay:0s!important}html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){.top,.on-photo .top{--blur:none;--glass:#fff;--menu:#fff}.on-photo .top{--glass:#16244A;--menu:#16244A}}

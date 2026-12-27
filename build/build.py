@@ -296,7 +296,7 @@ def home():
     quick = ''.join(f'<a href="/{SERVICES[k][0]}/"><strong>{esc(short[k][0])}{NE}</strong><span>{esc(short[k][1])}</span></a>' for k in (0, 1))
     out = [f'''<section class="hero"><div class="photo" data-drift="top">{img("hero", "Two people talking at a table beside a window", "100vw", lazy=False)}</div><div class="wrap">
 <div class="say">{tag(get(h, "tag"))}<h1>{tone(get(h, "h1"))}</h1><p class="lead">{rich(get(h, "p"))}</p><div class="acts">{btn(talk, "white")}{btn(explore, "ghost")}</div></div>
-<nav class="quick" aria-label="Quick links">{quick}<a class="firm" href="/contact-us/"><span>Contact Us{NE}</span><span class="slip"><strong>BLUESPHERE IT</strong><span>Melbourne</span> <span>Perth</span><em>{esc(talk[0].removesuffix(" →"))}</em></span></a></nav></div></section>''']
+<nav class="quick" aria-label="Quick links">{quick}<a class="firm" href="/contact-us/"><span>Our Locations{NE}</span><span class="slip"><strong>BLUESPHERE IT</strong><span>Melbourne</span> <span>Perth</span><em>{esc(talk[0].removesuffix(" →"))}</em></span></a></nav></div></section>''']
     svc_i, svc = split_items(S[1])
     why = S[2]
     w_i, promises = split_items(why)
@@ -423,7 +423,7 @@ def frame(path, title, desc, main, dark=False, index=True):
     in_svc = path == '/services/' or path.strip('/') in [s[0] for s in SERVICES]
     logo = 'logo-light' if dark else 'logo-dark'
     seo = f'<link rel="canonical" href="{URL}{path}">\n<meta property="og:url" content="{URL}{path}">\n<meta property="og:image" content="{URL}/assets/img/share.jpg">\n' if URL and index else ''
-    top = f'<div class="topbar"><div class="wrap"><p><span>Melbourne</span><span>Perth</span></p><a href="/contact-us/">Contact Us{NE}</a></div></div>' if dark else ''
+    top = f'<div class="topbar"><div class="wrap"><p><span>Melbourne</span><span>Perth</span></p><p>Technology That Works. Security You Can Trust.</p></div></div>' if dark else ''
     w, h = SIZE['logo-light']
     return f'''<!doctype html>
 <html lang="en-AU">
