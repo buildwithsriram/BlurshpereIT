@@ -20,7 +20,7 @@ document.addEventListener('keydown', e => {
 // Headings arrive word by word; one fills with colour as you scroll
 const split = h => { let i = 0; const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 1) return walk(c); const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t); const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--i', i++); f.append(s); }); c.replaceWith(f); }); walk(h); };
 const fill = $('.fill'); split(fill); const words = $$('span', fill);
-if (!still) $$('h2:not(.fill)').forEach(h => { split(h); h.classList.add('words'); });
+if (!still) $$('main h2:not(.fill)').forEach(h => { split(h); h.classList.add('words'); });
 
 // Button labels roll over on hover
 $$('.btn b').forEach(b => { const r = document.createElement('span'); r.className = 'roll'; r.innerHTML = `<span style="display:block">${b.innerHTML}</span><span style="display:block" aria-hidden="true">${b.innerHTML}</span>`; b.replaceChildren(r); });
