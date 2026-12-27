@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Continuity &amp; Disaster Recovery | BLUESPHERE IT</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.bs-continuity {
+  --navy:#101C3A;
+  --deep:#172B57;
+  --blue:#0878F9;
+  --cyan:#65D9F0;
+  --violet:#A18BFF;
+  --text:#17233D;
+  --muted:#66738A;
+  --pale:#F3F7FC;
+  width:100%;
+  max-width:none;
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+.bs-continuity * {box-sizing:border-box}
+.bs-continuity a {transition:all .25s ease}
+.bs-continuity .wrap {
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.bs-continuity h1,.bs-continuity h2,.bs-continuity h3 {
+  font-family:'Manrope',sans-serif;
+  letter-spacing:-.035em;
+}
+.bs-continuity h1 {
+  color:#fff;
+  font-size:clamp(40px,5.5vw,66px);
+  font-weight:800;
+  line-height:1.12;
+  max-width:850px;
+  margin:22px 0;
+}
+.bs-continuity .bs-gradient-text {
+  background:linear-gradient(90deg,#65D9F0 0%,#8BB9F8 50%,#A18BFF 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  display:inline;
+}
+.bs-continuity h2 {
+  color:var(--navy);
+  font-size:clamp(29px,3.5vw,42px);
+  font-weight:700;
+  line-height:1.2;
+  margin:0 0 18px;
+}
+.bs-continuity h3 {
+  color:var(--navy);
+  font-size:19px;
+  font-weight:700;
+  line-height:1.4;
+  margin:15px 0 10px;
+}
+.bs-continuity p {
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.85;
+  margin:0 0 16px;
+}
+.bs-continuity .hero {
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(101,217,240,.22),transparent 35%),
+    linear-gradient(120deg,#101C3A 0%,#172B57 58%,#203F83 100%);
+  padding:100px 0 90px;
+  overflow:hidden;
+}
+.bs-continuity .hero:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:450px;
+  height:450px;
+  right:-160px;
+  bottom:-270px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),
+             0 0 0 90px rgba(255,255,255,.025);
+}
+.bs-continuity .eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.bs-continuity .eyebrow:before {
+  content:"";
+  width:25px;
+  height:2px;
+  background:var(--cyan);
+}
+.bs-continuity .lead {
+  color:#D5E2F5;
+  font-size:18px;
+  line-height:1.85;
+  max-width:700px;
+  margin-bottom:28px;
+}
+.bs-continuity .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--blue);
+  color:white!important;
+  padding:15px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 8px 22px rgba(8,120,249,.22);
+}
+.bs-continuity .btn:hover {
+  background:#0065DB;
+  transform:translateY(-2px);
+}
+.bs-continuity .section {padding:78px 0}
+.bs-continuity .light {background:var(--pale)}
+.bs-continuity .intro-grid,
+.bs-continuity .approach-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+.bs-continuity .accent-line {
+  width:46px;
+  height:4px;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  margin-bottom:20px;
+}
+.bs-continuity .kicker {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.bs-continuity .panel,
+.bs-continuity .dark-panel {
+  background:linear-gradient(145deg,#101C3A,#203F83);
+  border-radius:16px;
+  padding:36px;
+  box-shadow:0 16px 36px rgba(16,28,58,.12);
+}
+.bs-continuity .panel strong,
+.bs-continuity .dark-panel .label {
+  display:block;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.bs-continuity .panel h3,
+.bs-continuity .dark-panel h3 {
+  color:white;
+  font-size:25px;
+  margin:16px 0;
+}
+.bs-continuity .panel p,
+.bs-continuity .dark-panel p {color:#D5E2F5}
+.bs-continuity .section-intro {
+  max-width:720px;
+  margin-bottom:35px;
+}
+.bs-continuity .grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:35px;
+}
+.bs-continuity .card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid var(--card-accent,#0878F9);
+  border-radius:13px;
+  padding:27px 25px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.bs-continuity .card:hover {
+  transform:translateY(-5px);
+  border-color:var(--card-accent,#0878F9);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-continuity .card h3 {transition:color .25s ease}
+.bs-continuity .card:hover h3 {color:var(--card-accent,#0878F9)}
+.bs-continuity .card .number {transition:background .25s ease,color .25s ease,transform .25s ease}
+.bs-continuity .card:hover .number {
+  background:var(--card-accent,#0878F9);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.bs-continuity .number {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:43px;
+  height:43px;
+  border-radius:10px;
+  background:var(--number-bg,#EAF3FF);
+  color:var(--card-accent,#0878F9);
+  font-family:'Manrope',sans-serif;
+  font-size:15px;
+  font-weight:800;
+}
+.bs-continuity .card p {font-size:14px;margin:0}
+.bs-continuity .card .service-list {
+  margin:16px 0 18px;
+  padding-left:19px;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-continuity .card .service-list li {
+  padding-left:3px;
+  margin:0 0 7px;
+}
+.bs-continuity .card .service-list li::marker {
+  color:var(--card-accent,#0878F9);
+}
+.bs-continuity .card .business-outcome {
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid #E5EAF2;
+}
+.bs-continuity .card .business-outcome strong {
+  display:block;
+  color:var(--card-accent,#0878F9);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.35px;
+  margin-bottom:6px;
+}
+.bs-continuity .card .business-outcome p {
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-continuity .approach-list {
+  display:grid;
+  gap:14px;
+  margin-top:24px;
+}
+.bs-continuity .approach-item {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.7;
+}
+.bs-continuity .check {
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#E8F4FF;
+  color:var(--blue);
+  border-radius:50%;
+  font-weight:800;
+  font-size:13px;
+}
+.bs-continuity .location-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.bs-continuity .location-card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid #0878F9;
+  border-radius:13px;
+  padding:28px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bs-continuity .location-card:first-child {border-top-color:#0878F9}
+.bs-continuity .location-card:last-child {border-top-color:#7954E8}
+.bs-continuity .location-card h3 {transition:color .25s ease}
+.bs-continuity .location-card:first-child:hover h3 {color:#0878F9}
+.bs-continuity .location-card:last-child:hover h3 {color:#7954E8}
+.bs-continuity .location-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-continuity .location-card h3 {margin-top:0}
+.bs-continuity .location-tag {
+  display:inline-block;
+  color:#0878F9;
+  background:#EAF3FF;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.bs-continuity .location-note {
+  margin-top:22px;
+  font-size:13px;
+}
+.bs-continuity .cta {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(101,217,240,.19),transparent 35%),
+    linear-gradient(120deg,#101C3A,#203F83);
+  color:white;
+  text-align:center;
+  padding:68px 30px;
+  border-radius:18px;
+}
+.bs-continuity .cta h2 {
+  color:white;
+  max-width:700px;
+  margin:0 auto 18px;
+}
+.bs-continuity .cta p {
+  color:#D5E2F5;
+  max-width:600px;
+  margin:0 auto 20px;
+}
+@media(max-width:800px) {
+  .bs-continuity .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bs-continuity .intro-grid,
+  .bs-continuity .approach-grid {
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+  .bs-continuity .section {padding:68px 0}
+  .bs-continuity .hero {padding:80px 0}
+}
+@media(max-width:540px) {
+  .bs-continuity .wrap {padding:0 19px}
+  .bs-continuity .grid,
+  .bs-continuity .location-grid {grid-template-columns:1fr}
+  .bs-continuity .hero {padding:75px 0 70px}
+  .bs-continuity h1 {font-size:39px}
+  .bs-continuity .section {padding:56px 0}
+  .bs-continuity .panel,
+  .bs-continuity .dark-panel {padding:27px}
+  .bs-continuity .cta {padding:48px 22px}
+}
+
+
+/* Business Continuity content refinements within the approved Cloud design system */
+.bs-continuity .continuity-value-list {
+  list-style:none;
+  padding:0;
+  margin:20px 0 0;
+  display:grid;
+  gap:15px;
+}
+.bs-continuity .continuity-value-list li {
+  position:relative;
+  padding:0 0 14px 17px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  color:#D5E2F5;
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-continuity .continuity-value-list li:last-child {
+  border-bottom:0;
+  padding-bottom:0;
+}
+.bs-continuity .continuity-value-list li:before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--cyan);
+}
+.bs-continuity .continuity-value-list b {
+  display:block;
+  color:#fff;
+  font-size:14px;
+  margin-bottom:3px;
+}
+.bs-continuity .continuity-value-list span {
+  display:block;
+  color:#D5E2F5;
+}
+.bs-continuity .dark-panel p strong {
+  color:#fff;
+}
+.bs-continuity .card .number {
+  margin-bottom:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .bs-continuity .card,
+  .bs-continuity .card h3,
+  .bs-continuity .card .number,
+  .bs-continuity .location-card,
+  .bs-continuity a {
+    transition:none!important;
+  }
+}
+
+
+/* Business Continuity content refinements within the approved Cloud design system */
+.bs-continuity .continuity-value-list {
+  list-style:none;
+  padding:0;
+  margin:20px 0 0;
+  display:grid;
+  gap:15px;
+}
+.bs-continuity .continuity-value-list li {
+  position:relative;
+  padding:0 0 14px 17px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  color:#D5E2F5;
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-continuity .continuity-value-list li:last-child {
+  border-bottom:0;
+  padding-bottom:0;
+}
+.bs-continuity .continuity-value-list li:before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--cyan);
+}
+.bs-continuity .continuity-value-list b {
+  display:block;
+  color:#fff;
+  font-size:14px;
+  margin-bottom:3px;
+}
+.bs-continuity .continuity-value-list span {
+  display:block;
+  color:#D5E2F5;
+}
+.bs-continuity .dark-panel p strong {
+  color:#fff;
+}
+.bs-continuity .card .number {
+  margin-bottom:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .bs-continuity .card,
+  .bs-continuity .card h3,
+  .bs-continuity .card .number,
+  .bs-continuity .location-card,
+  .bs-continuity a {
+    transition:none!important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bs-continuity">
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">BUSINESS CONTINUITY &amp; DISASTER RECOVERY</div>
+
+    <h1>
+      Prepare for disruption.
+      <span class="bs-gradient-text">Recover with confidence.</span>
+    </h1>
+
+    <p>
+      Help your business prepare for unexpected IT disruptions with practical backup management, recovery planning and business continuity support.
+    </p>
+
+    <a class="btn" href="/contact-us/">Review Your Recovery Readiness →</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap intro-grid">
+    <div>
+      <div class="accent-line"></div>
+      <div class="kicker">Why business continuity matters</div>
+      <h2>Keep your business prepared when the unexpected happens.</h2>
+      <p>
+        Unexpected events such as hardware failure, cyber incidents, accidental
+        data deletion and service outages can interrupt essential business
+        operations. Without clear recovery priorities, even a short disruption
+        can affect employees, customers and access to important information.
+      </p>
+      <p>
+        Business continuity planning helps your organisation understand what
+        needs to keep operating, which systems and information are most critical
+        and how services can be restored. BLUESPHERE IT helps review backup
+        arrangements, document recovery requirements and coordinate practical
+        improvements so your business is better prepared for disruption.
+      </p>
+    </div>
+    <div class="panel">
+      <strong>Build resilience before disruption occurs</strong>
+      <h3>Know what matters. Plan how to recover.</h3>
+      <ul class="continuity-value-list">
+        <li><b>Protect critical information</b><span>Understand which business data, applications and systems need reliable backup coverage.</span></li>
+        <li><b>Reduce operational disruption</b><span>Set recovery priorities and clarify the dependencies that support essential services.</span></li>
+        <li><b>Set realistic recovery expectations</b><span>Consider recovery time and recovery point objectives in line with business needs and solution capabilities.</span></li>
+        <li><b>Improve recovery readiness</b><span>Document responsibilities, review gaps and coordinate agreed recovery tests.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap">
+    <div class="section-intro">
+      <div class="accent-line"></div>
+      <div class="kicker">Our business continuity capabilities</div>
+      <h2>Practical services to strengthen your recovery readiness.</h2>
+      <p>
+        Backup, recovery and continuity support designed to help protect your
+        important information and prepare your organisation for disruption.
+      </p>
+    </div>
+    <div class="grid">
+
+      <div class="card" style="--card-accent:#0878F9;--number-bg:#EAF3FF">
+        <div class="number">01</div>
+        <h3>Backup Strategy Reviews</h3>
+        <p>Review of backup coverage, schedules, retention requirements and protection of critical business data.</p>
+        <ul class="service-list">
+          <li>Review business systems, applications and data that require backup protection</li>
+          <li>Check backup coverage across supported servers, endpoints and cloud services</li>
+          <li>Review backup schedules, frequency and retention settings</li>
+          <li>Identify important data that may be excluded or inconsistently protected</li>
+          <li>Review backup storage locations and available capacity</li>
+          <li>Consider backup access controls and protection against unauthorised changes</li>
+          <li>Compare current arrangements with agreed business recovery requirements</li>
+          <li>Document coverage gaps and prioritised recommendations</li>
+        </ul>
+        <div class="business-outcome">
+          <strong>Customer business outcome</strong>
+          <p>A clearer understanding of what business data is protected, where potential coverage gaps exist and which improvements should be prioritised.</p>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#18AFC5;--number-bg:#E5F9FC">
+        <div class="number">02</div>
+        <h3>Backup Monitoring</h3>
+        <p>Ongoing oversight of agreed backup services to identify failed jobs, incomplete backups and issues that may affect recovery readiness.</p>
+        <ul class="service-list">
+          <li>Monitor the status of agreed backup jobs and schedules</li>
+          <li>Review backup success, failure and warning notifications</li>
+          <li>Investigate reported backup errors and recurring job failures</li>
+          <li>Check that expected systems and data are included in scheduled backups</li>
+          <li>Track corrective actions for failed or incomplete backup jobs</li>
+          <li>Coordinate with backup vendors or specialist providers when required</li>
+          <li>Escalate unresolved issues in line with agreed support arrangements</li>
+          <li>Provide backup status summaries and highlight outstanding risks</li>
+        </ul>
+        <div class="business-outcome">
+          <strong>Customer business outcome</strong>
+          <p>Earlier visibility of backup problems, clearer ownership of follow-up actions and greater confidence that backup issues are identified before recovery is needed.</p>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#7954E8;--number-bg:#F0EBFF">
+        <div class="number">03</div>
+        <h3>Recovery Planning</h3>
+        <p>Practical recovery planning that documents business priorities, technology dependencies and the steps required to restore important services after disruption.</p>
+        <ul class="service-list">
+          <li>Identify critical business applications, systems and information</li>
+          <li>Document dependencies between infrastructure, applications and service providers</li>
+          <li>Discuss and record business-approved Recovery Time Objectives (RTOs)</li>
+          <li>Discuss and record business-approved Recovery Point Objectives (RPOs)</li>
+          <li>Define recovery priorities and restoration sequence for supported systems</li>
+          <li>Document recovery responsibilities, contacts and escalation paths</li>
+          <li>Record key recovery procedures and access requirements</li>
+          <li>Review recovery plans when systems, suppliers or business needs change</li>
+        </ul>
+        <div class="business-outcome">
+          <strong>Customer business outcome</strong>
+          <p>A more structured recovery approach, with agreed priorities, clearer responsibilities and documented steps to help reduce confusion during an IT disruption.</p>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#E47B22;--number-bg:#FFF1E5">
+        <div class="number">04</div>
+        <h3>Recovery Testing</h3>
+        <p>Coordination of agreed restore and recovery exercises to check whether backups and documented procedures work as expected.</p>
+        <ul class="service-list">
+          <li>Agree test scope, systems, data and success criteria with the business</li>
+          <li>Schedule restore tests to minimise impact on normal operations</li>
+          <li>Coordinate file, folder, mailbox or system-level restore checks where supported</li>
+          <li>Validate restored data and basic application or service availability</li>
+          <li>Record test results, timings, issues and limitations</li>
+          <li>Identify gaps between expected and demonstrated recovery outcomes</li>
+          <li>Coordinate follow-up actions with internal teams and relevant providers</li>
+          <li>Maintain a record of completed tests and recommended improvements</li>
+        </ul>
+        <div class="business-outcome">
+          <strong>Customer business outcome</strong>
+          <p>Practical evidence of how recovery arrangements perform, better visibility of weaknesses and a clear set of actions to improve recovery readiness.</p>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#15965B;--number-bg:#E7F8EF">
+        <div class="number">05</div>
+        <h3>Business Continuity Planning</h3>
+        <p>Planning support to help the business continue essential activities when technology, facilities or third-party services are disrupted.</p>
+        <ul class="service-list">
+          <li>Identify critical business processes and the technology they depend on</li>
+          <li>Discuss operational impacts of common disruption scenarios</li>
+          <li>Document key people, roles and continuity responsibilities</li>
+          <li>Identify alternative working arrangements and communication methods</li>
+          <li>Record dependencies on internet, cloud platforms and external suppliers</li>
+          <li>Document business escalation contacts and notification requirements</li>
+          <li>Align continuity considerations with IT recovery priorities</li>
+          <li>Review continuity information when business operations change</li>
+        </ul>
+        <div class="business-outcome">
+          <strong>Customer business outcome</strong>
+          <p>Improved awareness of operational dependencies, clearer responsibilities during disruption and a more practical basis for maintaining essential business activities.</p>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#263F72;--number-bg:#E9EEF8">
+        <div class="number">06</div>
+        <h3>Disaster Recovery Documentation</h3>
+        <p>Creation and maintenance of supporting recovery information so authorised people can understand the agreed procedures and contacts during an incident.</p>
+        <ul class="service-list">
+          <li>Document supported infrastructure, applications and key technology dependencies</li>
+          <li>Maintain recovery procedure checklists for agreed systems and services</li>
+          <li>Record backup platforms, service providers and relevant support contacts</li>
+          <li>Document escalation paths, decision points and communication responsibilities</li>
+          <li>Maintain recovery priorities, RTOs and RPOs agreed by the business</li>
+          <li>Record restore-test outcomes, identified gaps and corrective actions</li>
+          <li>Review and update documentation after material technology changes</li>
+          <li>Keep recovery information organised for access by authorised stakeholders</li>
+        </ul>
+        <div class="business-outcome">
+          <strong>Customer business outcome</strong>
+          <p>More accessible and consistent recovery information, less reliance on individual knowledge and better coordination when the business needs to respond to a disruption.</p>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap approach-grid">
+    <div>
+      <div class="accent-line"></div>
+      <div class="kicker">Our approach</div>
+      <h2>Know what needs protecting — and how to recover it.</h2>
+      <p>
+        Effective continuity planning starts with understanding what your
+        business relies on. We help identify priorities and build a practical
+        recovery approach that reflects your operational requirements.
+      </p>
+      <div class="approach-list">
+        <div class="approach-item"><span class="check">✓</span><span>Identify critical systems, applications and data.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Review existing backup coverage and retention.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Discuss recovery time and recovery point objectives.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Document recovery responsibilities and dependencies.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Coordinate recovery tests and record findings.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Recommend improvements based on identified gaps.</span></div>
+      </div>
+    </div>
+    <div class="dark-panel">
+      <div class="label">Understanding RTO and RPO</div>
+      <h3>Set recovery expectations that reflect business needs.</h3>
+      <p><strong>Recovery Time Objective (RTO)</strong> is the target time for restoring a service after disruption.</p>
+      <p><strong>Recovery Point Objective (RPO)</strong> is the target amount of data loss, measured in time, that a business is prepared to accept.</p>
+      <p>These objectives should be agreed with the business and aligned with the capabilities of its backup and recovery solutions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap">
+    <div class="section-intro">
+      <div class="accent-line"></div>
+      <div class="kicker">Who we support</div>
+      <h2>Designed for growing businesses.</h2>
+      <p>Practical continuity and recovery planning for organisations that want to improve their technology preparedness.</p>
+    </div>
+    <div class="grid">
+      <div class="card" style="--card-accent:#0878F9">
+        <h3>Small &amp; Medium Businesses</h3>
+        <p>Build a sensible backup and recovery foundation without unnecessary complexity.</p>
+      </div>
+      <div class="card" style="--card-accent:#18AFC5">
+        <h3>Professional Services</h3>
+        <p>Consider the availability and protection of important client, operational and business information.</p>
+      </div>
+      <div class="card" style="--card-accent:#7954E8">
+        <h3>Growing Organisations</h3>
+        <p>Review recovery arrangements as your applications, data and business dependencies expand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-intro">
+      <div class="accent-line"></div>
+      <div class="kicker">Where we work</div>
+      <h2>Business continuity support across Melbourne and Perth.</h2>
+      <p>BLUESPHERE IT helps businesses review backup arrangements and improve recovery readiness across our Australian service locations.</p>
+    </div>
+    <div class="location-grid">
+      <div class="location-card">
+        <span class="location-tag">Victoria</span>
+        <h3>Melbourne</h3>
+        <p>Business continuity, backup management and recovery planning support for organisations across Melbourne and surrounding areas.</p>
+      </div>
+      <div class="location-card">
+        <span class="location-tag">Western Australia</span>
+        <h3>Perth</h3>
+        <p>Backup, recovery readiness and continuity support for organisations across Perth and surrounding areas.</p>
+      </div>
+    </div>
+    <p class="location-note">Remote service delivery may also be available to businesses elsewhere in Australia, subject to service requirements.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <div class="eyebrow">Protect what keeps your business running</div>
+      <h2>How prepared is your business?</h2>
+      <p>Let's review your backup arrangements, recovery priorities and continuity requirements.</p>
+      <a class="btn" href="/contact-us/">Talk to BLUESPHERE IT →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+</body>
+</html>

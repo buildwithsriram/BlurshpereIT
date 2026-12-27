@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Services | BLUESPHERE IT</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.bs-services-overview {
+  --navy:#101C3A;
+  --deep:#172B57;
+  --blue:#0878F9;
+  --cyan:#65D9F0;
+  --violet:#A18BFF;
+  --text:#17233D;
+  --muted:#66738A;
+  --pale:#F3F7FC;
+  width:100%;
+  max-width:none;
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+.bs-services-overview * {box-sizing:border-box}
+.bs-services-overview a {transition:all .25s ease}
+.bs-services-overview .wrap {
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.bs-services-overview h1,.bs-services-overview h2,.bs-services-overview h3 {
+  font-family:'Manrope',sans-serif;
+  letter-spacing:-.035em;
+}
+.bs-services-overview h1 {
+  color:#fff;
+  font-size:clamp(40px,5.5vw,66px);
+  font-weight:800;
+  line-height:1.12;
+  max-width:850px;
+  margin:22px 0;
+}
+.bs-services-overview .bs-gradient-text {
+  background:linear-gradient(90deg,#65D9F0 0%,#8BB9F8 50%,#A18BFF 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  display:inline;
+}
+.bs-services-overview h2 {
+  color:var(--navy);
+  font-size:clamp(29px,3.5vw,42px);
+  font-weight:700;
+  line-height:1.2;
+  margin:0 0 18px;
+}
+.bs-services-overview h3 {
+  color:var(--navy);
+  font-size:19px;
+  font-weight:700;
+  line-height:1.4;
+  margin:15px 0 10px;
+}
+.bs-services-overview p {
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.85;
+  margin:0 0 16px;
+}
+.bs-services-overview .hero {
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(101,217,240,.22),transparent 35%),
+    linear-gradient(120deg,#101C3A 0%,#172B57 58%,#203F83 100%);
+  padding:100px 0 90px;
+  overflow:hidden;
+}
+.bs-services-overview .hero:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:450px;
+  height:450px;
+  right:-160px;
+  bottom:-270px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),
+             0 0 0 90px rgba(255,255,255,.025);
+}
+.bs-services-overview .eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.bs-services-overview .eyebrow:before {
+  content:"";
+  width:25px;
+  height:2px;
+  background:var(--cyan);
+}
+.bs-services-overview .lead {
+  color:#D5E2F5;
+  font-size:18px;
+  line-height:1.85;
+  max-width:700px;
+  margin-bottom:28px;
+}
+.bs-services-overview .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--blue);
+  color:white!important;
+  padding:15px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 8px 22px rgba(8,120,249,.22);
+}
+.bs-services-overview .btn:hover {
+  background:#0065DB;
+  transform:translateY(-2px);
+}
+.bs-services-overview .section {padding:78px 0}
+.bs-services-overview .light {background:var(--pale)}
+.bs-services-overview .intro-grid,
+.bs-services-overview .approach-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+.bs-services-overview .accent-line {
+  width:46px;
+  height:4px;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  margin-bottom:20px;
+}
+.bs-services-overview .kicker {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.bs-services-overview .panel,
+.bs-services-overview .dark-panel {
+  background:linear-gradient(145deg,#101C3A,#203F83);
+  border-radius:16px;
+  padding:36px;
+  box-shadow:0 16px 36px rgba(16,28,58,.12);
+}
+.bs-services-overview .panel strong,
+.bs-services-overview .dark-panel .label {
+  display:block;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.bs-services-overview .panel h3,
+.bs-services-overview .dark-panel h3 {
+  color:white;
+  font-size:25px;
+  margin:16px 0;
+}
+.bs-services-overview .panel p,
+.bs-services-overview .dark-panel p {color:#D5E2F5}
+.bs-services-overview .section-intro {
+  max-width:720px;
+  margin-bottom:35px;
+}
+.bs-services-overview .grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:35px;
+}
+.bs-services-overview .card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid var(--card-accent,#0878F9);
+  border-radius:13px;
+  padding:27px 25px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.bs-services-overview .card:hover {
+  transform:translateY(-5px);
+  border-color:var(--card-accent,#0878F9);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-services-overview .card h3 {transition:color .25s ease}
+.bs-services-overview .card:hover h3 {color:var(--card-accent,#0878F9)}
+.bs-services-overview .card .number {transition:background .25s ease,color .25s ease,transform .25s ease}
+.bs-services-overview .card:hover .number {
+  background:var(--card-accent,#0878F9);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.bs-services-overview .number {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:43px;
+  height:43px;
+  border-radius:10px;
+  background:var(--number-bg,#EAF3FF);
+  color:var(--card-accent,#0878F9);
+  font-family:'Manrope',sans-serif;
+  font-size:15px;
+  font-weight:800;
+}
+.bs-services-overview .card p {font-size:14px;margin:0}
+.bs-services-overview .card .service-list {
+  margin:16px 0 18px;
+  padding-left:19px;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-services-overview .card .service-list li {
+  padding-left:3px;
+  margin:0 0 7px;
+}
+.bs-services-overview .card .service-list li::marker {
+  color:var(--card-accent,#0878F9);
+}
+.bs-services-overview .card .business-outcome {
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid #E5EAF2;
+}
+.bs-services-overview .card .business-outcome strong {
+  display:block;
+  color:var(--card-accent,#0878F9);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.35px;
+  margin-bottom:6px;
+}
+.bs-services-overview .card .business-outcome p {
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-services-overview .approach-list {
+  display:grid;
+  gap:14px;
+  margin-top:24px;
+}
+.bs-services-overview .approach-item {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.7;
+}
+.bs-services-overview .check {
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#E8F4FF;
+  color:var(--blue);
+  border-radius:50%;
+  font-weight:800;
+  font-size:13px;
+}
+.bs-services-overview .location-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.bs-services-overview .location-card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid #0878F9;
+  border-radius:13px;
+  padding:28px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bs-services-overview .location-card:first-child {border-top-color:#0878F9}
+.bs-services-overview .location-card:last-child {border-top-color:#7954E8}
+.bs-services-overview .location-card h3 {transition:color .25s ease}
+.bs-services-overview .location-card:first-child:hover h3 {color:#0878F9}
+.bs-services-overview .location-card:last-child:hover h3 {color:#7954E8}
+.bs-services-overview .location-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-services-overview .location-card h3 {margin-top:0}
+.bs-services-overview .location-tag {
+  display:inline-block;
+  color:#0878F9;
+  background:#EAF3FF;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.bs-services-overview .location-note {
+  margin-top:22px;
+  font-size:13px;
+}
+.bs-services-overview .cta {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(101,217,240,.19),transparent 35%),
+    linear-gradient(120deg,#101C3A,#203F83);
+  color:white;
+  text-align:center;
+  padding:68px 30px;
+  border-radius:18px;
+}
+.bs-services-overview .cta h2 {
+  color:white;
+  max-width:700px;
+  margin:0 auto 18px;
+}
+.bs-services-overview .cta p {
+  color:#D5E2F5;
+  max-width:600px;
+  margin:0 auto 20px;
+}
+@media(max-width:800px) {
+  .bs-services-overview .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bs-services-overview .intro-grid,
+  .bs-services-overview .approach-grid {
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+  .bs-services-overview .section {padding:68px 0}
+  .bs-services-overview .hero {padding:80px 0}
+}
+@media(max-width:540px) {
+  .bs-services-overview .wrap {padding:0 19px}
+  .bs-services-overview .grid,
+  .bs-services-overview .location-grid {grid-template-columns:1fr}
+  .bs-services-overview .hero {padding:75px 0 70px}
+  .bs-services-overview h1 {font-size:39px}
+  .bs-services-overview .section {padding:56px 0}
+  .bs-services-overview .panel,
+  .bs-services-overview .dark-panel {padding:27px}
+  .bs-services-overview .cta {padding:48px 22px}
+}
+
+
+.bs-services-overview .section-intro {max-width:760px;margin:0 0 35px;text-align:left}
+.bs-services-overview .section-intro .eyebrow {color:#0878F9}
+.bs-services-overview .card {height:100%;}
+.bs-services-overview .card h3 {margin:15px 0 10px;}
+.bs-services-overview .card p {margin:0 0 14px;}
+.bs-services-overview .card a {display:inline-block;margin-top:auto;font-size:14px;font-weight:700;text-decoration:none;color:var(--card-accent,#0878F9);}
+.bs-services-overview .card a:hover {text-decoration:underline}
+.bs-services-overview .grid > .card:nth-child(1) {--card-accent:#0878F9;--number-bg:#EAF3FF}
+.bs-services-overview .grid > .card:nth-child(2) {--card-accent:#18AFC5;--number-bg:#E5F9FC}
+.bs-services-overview .grid > .card:nth-child(3) {--card-accent:#7954E8;--number-bg:#F0EBFF}
+.bs-services-overview .grid > .card:nth-child(4) {--card-accent:#E47B22;--number-bg:#FFF1E5}
+.bs-services-overview .grid > .card:nth-child(5) {--card-accent:#269B75;--number-bg:#E6F7F0}
+.bs-services-overview .grid > .card:nth-child(6) {--card-accent:#203F83;--number-bg:#E9EFFB}
+.bs-services-overview .grid > .card:nth-child(7) {--card-accent:#D45B91;--number-bg:#FCEAF2}
+.bs-services-overview .grid > .card:nth-child(7):last-child {grid-column:2}
+.bs-services-overview .card:hover h3 {color:var(--card-accent,#0878F9)}
+.bs-services-overview .location-card {border-top:3px solid #0878F9;background:#fff;border-radius:13px;padding:28px;border-left:1px solid #E5EAF2;border-right:1px solid #E5EAF2;border-bottom:1px solid #E5EAF2;transition:transform .25s ease,box-shadow .25s ease}
+.bs-services-overview .location-card:last-child {border-top-color:#7954E8}
+.bs-services-overview .location-card:hover {transform:translateY(-4px);box-shadow:0 14px 32px rgba(16,28,58,.09)}
+.bs-services-overview .location-card h3 {margin-top:0}
+.bs-services-overview .locations,.bs-services-overview .location-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.bs-services-overview .light {background:#F3F7FC}
+.bs-services-overview .cta-wrap {max-width:1160px;margin:0 auto;padding:0 24px}
+@media(max-width:800px){.bs-services-overview .grid > .card:nth-child(7):last-child{grid-column:auto}}
+@media(max-width:540px){.bs-services-overview .locations,.bs-services-overview .location-grid{grid-template-columns:1fr}}
+
+.bs-services-overview .approach-grid-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+.bs-services-overview .approach-grid-cards .card {min-height:100%}
+.bs-services-overview .approach-icon {display:none}
+.bs-services-overview .cta {max-width:1160px;margin:0 auto;border-radius:18px}
+.bs-services-overview .cta .wrap {max-width:760px}
+.bs-services-overview .cta .btn {background:#0878F9;color:#fff}
+.bs-services-overview .card ul {margin:16px 0 18px;padding-left:19px;color:#66738A;font-size:13.5px;line-height:1.7}
+.bs-services-overview .card li {padding:0 0 7px}
+.bs-services-overview .card li::marker {color:var(--card-accent,#0878F9)}
+@media(max-width:800px){.bs-services-overview .approach-grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.bs-services-overview .approach-grid-cards{grid-template-columns:1fr}}
+
+
+/* Shared controls and final consistency refinements */
+.bs-home .btn-outline,
+.bs-services-overview .btn-outline {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 23px;border:1px solid rgba(255,255,255,.62);
+  border-radius:7px;color:#fff!important;text-decoration:none;
+  font-size:14px;font-weight:700;margin-left:10px;
+  transition:all .25s ease;
+}
+.bs-home .btn-outline:hover,
+.bs-services-overview .btn-outline:hover {
+  background:rgba(255,255,255,.12);transform:translateY(-2px);
+}
+.bs-services-overview .gradient-text {
+  background:linear-gradient(90deg,#65D9F0 0%,#8BB9F8 50%,#A18BFF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;
+  -webkit-text-fill-color:transparent;display:inline;
+}
+.bs-home .blue-solid {
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#0878F9;color:#fff!important;padding:13px 23px;
+  border-radius:7px;text-decoration:none;font-size:14px;font-weight:700;
+}
+.bs-home .blue-solid:hover {background:#0065DB;transform:translateY(-2px)}
+.bs-home .about-cards-grid .card {min-height:100%}
+.bs-home .industry,
+.bs-services-overview .approach-card {height:100%}
+.bs-home .steps-grid .step-card,
+.bs-services-overview .approach-grid-cards .card {min-height:100%}
+.bs-contact .cta {padding:60px 30px}
+.bs-contact .cta h2 {margin:0 auto 16px;max-width:700px}
+.bs-contact .cta p {margin:0 auto 22px}
+@media(max-width:540px) {
+  .bs-home .btn-outline,.bs-services-overview .btn-outline {margin:12px 0 0}
+}
+
+</style>
+</head>
+<body>
+<div class="bs-services-overview">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">OUR SERVICES</div>
+
+      <h1>
+        Technology solutions for every stage of your business.
+        <span class="bs-gradient-text">One trusted IT partner.</span>
+      </h1>
+
+      <p>
+        From managed IT and cybersecurity to cloud solutions
+        and business continuity, BLUESPHERE IT delivers practical
+        technology services designed to help businesses operate
+        securely, efficiently and confidently.
+      </p>
+
+      <a class="btn" href="/contact-us/">Discuss Your IT Needs →</a>
+      <a class="btn-outline" href="/about-us/">About BLUESPHERE IT</a>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="eyebrow">WHAT WE OFFER</div>
+        <h2>Complete IT services. Connected solutions.</h2>
+        <p>
+          Your business depends on technology every day.
+          We bring together IT support, security, infrastructure
+          and strategic guidance to help you manage your
+          technology environment.
+        </p>
+      </div>
+
+      <!-- SIX SERVICES -->
+      <div class="grid">
+
+        <div class="card blue">
+          <div class="number">01</div>
+          <h3>Managed IT Services</h3>
+          <p>
+            Keep your business technology running smoothly
+            with ongoing IT management, maintenance and
+            technical support.
+          </p>
+          <ul>
+            <li>IT support and troubleshooting</li>
+            <li>Endpoint and device management</li>
+            <li>Microsoft 365 administration</li>
+            <li>IT maintenance and updates</li>
+            <li>IT projects and migrations</li>
+          </ul>
+          <a href="/managed-it-services/">Explore Managed IT Services →</a>
+        </div>
+
+        <div class="card cyan">
+          <div class="number">02</div>
+          <h3>Cybersecurity</h3>
+          <p>
+            Strengthen your security posture and improve
+            visibility into risks across your business
+            technology environment.
+          </p>
+          <ul>
+            <li>Endpoint security</li>
+            <li>Vulnerability management</li>
+            <li>Email and identity security</li>
+            <li>Microsoft security solutions</li>
+            <li>Security assessments and incident support</li>
+          </ul>
+          <a href="/cybersecurity/">Explore Cybersecurity →</a>
+        </div>
+
+        <div class="card violet">
+          <div class="number">03</div>
+          <h3>Cloud Solutions</h3>
+          <p>
+            Make better use of cloud technology to support
+            collaboration, productivity and business growth.
+          </p>
+          <ul>
+            <li>Microsoft 365 solutions</li>
+            <li>Cloud migration</li>
+            <li>Microsoft Azure</li>
+            <li>Identity and access management</li>
+            <li>Cloud security and administration</li>
+          </ul>
+          <a href="/cloud-solutions/">Explore Cloud Solutions →</a>
+        </div>
+
+        <div class="card orange">
+          <div class="number">04</div>
+          <h3>Network Management &amp; Maintenance</h3>
+          <p>
+            Maintain reliable and secure business connectivity
+            through ongoing network administration and
+            infrastructure maintenance.
+          </p>
+          <ul>
+            <li>Network health checks</li>
+            <li>Firewall maintenance</li>
+            <li>Switch administration</li>
+            <li>Wi-Fi administration</li>
+            <li>Network troubleshooting</li>
+          </ul>
+          <a href="/network-infrastructure/">Explore Network Services →</a>
+        </div>
+
+        <div class="card green">
+          <div class="number">05</div>
+          <h3>Business Continuity &amp; Disaster Recovery</h3>
+          <p>
+            Prepare your organisation for unexpected
+            disruptions with backup reviews, recovery
+            planning and continuity documentation.
+          </p>
+          <ul>
+            <li>Backup strategy reviews</li>
+            <li>Backup monitoring</li>
+            <li>Recovery planning</li>
+            <li>Recovery testing</li>
+            <li>Business continuity planning</li>
+          </ul>
+          <a href="/business-continuity/">Explore Business Continuity →</a>
+        </div>
+
+        <div class="card navy">
+          <div class="number">06</div>
+          <h3>IT Consulting</h3>
+          <p>
+            Make informed technology decisions with
+            practical advice, assessments and
+            technology planning.
+          </p>
+          <ul>
+            <li>IT strategy and planning</li>
+            <li>Cloud and Microsoft 365 consulting</li>
+            <li>Cybersecurity consulting</li>
+            <li>Infrastructure advisory</li>
+            <li>IT project consulting</li>
+          </ul>
+          <a href="/it-consulting/">Explore IT Consulting →</a>
+        </div>
+
+      
+        <div class="card" style="--card-accent:#D45B91;--number-bg:#FCEAF2">
+          <div class="number">07</div>
+          <h3>Managed Intelligence Provider (MIP)</h3>
+          <p>Review technology services, licences, subscriptions, usage and costs to identify opportunities to improve value.</p>
+          <ul class="service-list">
+            <li>Licence and subscription reviews</li>
+            <li>Technology utilisation and adoption</li>
+            <li>Vendor and renewal reviews</li>
+            <li>Technology cost optimisation</li>
+            <li>Value improvement roadmaps</li>
+          </ul>
+          <a href="/managed-intelligence-provider/">Explore MIP →</a>
+        </div>
+</div>
+    </div>
+  </section>
+
+  <!-- INTEGRATED APPROACH -->
+  <section class="section light">
+    <div class="wrap">
+
+      <div class="section-intro">
+        <div class="eyebrow">A CONNECTED APPROACH</div>
+        <h2>More than individual IT services</h2>
+        <p>
+          Technology works best when the different parts
+          of your environment work together. Our services
+          can be considered individually or combined
+          according to your business requirements.
+        </p>
+      </div>
+
+      <div class="grid approach-grid-cards">
+
+        <div class="card">
+          <div class="approach-icon">◈</div>
+          <h3>Reliable Operations</h3>
+          <p>
+            Managed IT and network maintenance help
+            support the technology your people rely
+            on every day.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="approach-icon">⬡</div>
+          <h3>Stronger Security</h3>
+          <p>
+            Cybersecurity and cloud security services
+            help address risks and strengthen your
+            technology environment.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="approach-icon">↗</div>
+          <h3>Business Readiness</h3>
+          <p>
+            IT consulting and continuity planning help
+            align technology decisions with your
+            organisation's future needs.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE SUPPORT -->
+  <section class="section">
+    <div class="wrap">
+
+      <div class="section-intro">
+        <div class="eyebrow">WHO WE WORK WITH</div>
+        <h2>IT solutions designed around your business</h2>
+        <p>
+          We work with organisations that value dependable
+          technology, practical support and a clear approach
+          to managing IT.
+        </p>
+      </div>
+
+      <div class="grid approach-grid-cards">
+
+        <div class="card">
+          <h3>Small &amp; Medium Businesses</h3>
+          <p>
+            Technology management and support to help
+            your business operate with confidence.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Professional Services</h3>
+          <p>
+            Business technology and security solutions
+            for organisations that depend on applications
+            and client information.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Growing Organisations</h3>
+          <p>
+            Scalable technology services to support
+            changing teams, systems and requirements.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="section light">
+    <div class="wrap">
+
+      <div class="section-intro">
+        <div class="eyebrow">WHERE WE OPERATE</div>
+        <h2>Supporting businesses in Melbourne and Perth</h2>
+        <p>
+          BLUESPHERE IT supports businesses in Victoria
+          and Western Australia, with remote service delivery
+          also available elsewhere in Australia subject to
+          service requirements.
+        </p>
+      </div>
+
+      <div class="location-grid">
+
+        <div class="location-card">
+          <div class="eyebrow">VICTORIA</div>
+          <h3>Melbourne</h3>
+          <p>
+            Managed IT, cybersecurity, cloud and technology
+            services for businesses across Melbourne
+            and surrounding areas.
+          </p>
+        </div>
+
+        <div class="location-card">
+          <div class="eyebrow">WESTERN AUSTRALIA</div>
+          <h3>Perth</h3>
+          <p>
+            Practical IT management, security and cloud
+            solutions for businesses across Perth.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Let's find the right IT solution for your business.</h2>
+
+      <p>
+        Whether you need ongoing IT support, stronger
+        cybersecurity, cloud services or help planning
+        your next technology project, let's start
+        a conversation.
+      </p>
+
+      <a class="btn" href="/contact-us/">Talk to BLUESPHERE IT →</a>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

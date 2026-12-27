@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity | BLUESPHERE IT</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.bs-cyber {
+  --navy:#101C3A;
+  --deep:#172B57;
+  --blue:#0878F9;
+  --cyan:#65D9F0;
+  --violet:#A18BFF;
+  --text:#17233D;
+  --muted:#66738A;
+  --pale:#F3F7FC;
+  width:100%;
+  max-width:none;
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+.bs-cyber * {box-sizing:border-box}
+.bs-cyber a {transition:all .25s ease}
+.bs-cyber .wrap {
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 28px;
+}
+.bs-cyber h1,.bs-cyber h2,.bs-cyber h3 {
+  font-family:'Manrope',sans-serif;
+  letter-spacing:-.035em;
+}
+.bs-cyber h1 {
+  color:#fff;
+  font-size:clamp(40px,5.5vw,66px);
+  font-weight:800;
+  line-height:1.12;
+  max-width:850px;
+  margin:22px 0;
+}
+.bs-cyber .bs-gradient-text {
+  background:linear-gradient(90deg,#65D9F0 0%,#8BB9F8 50%,#A18BFF 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  display:inline;
+}
+.bs-cyber h2 {
+  color:var(--navy);
+  font-size:clamp(29px,3.5vw,42px);
+  font-weight:700;
+  line-height:1.2;
+  margin:0 0 18px;
+}
+.bs-cyber h3 {
+  color:var(--navy);
+  font-size:19px;
+  font-weight:700;
+  line-height:1.4;
+  margin:15px 0 10px;
+}
+.bs-cyber p {
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.85;
+  margin:0 0 16px;
+}
+
+/* Hero */
+.bs-cyber .hero {
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(101,217,240,.22),transparent 35%),
+    linear-gradient(120deg,#101C3A 0%,#172B57 58%,#203F83 100%);
+  padding:105px 0 110px;
+  overflow:hidden;
+}
+.bs-cyber .hero:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:450px;
+  height:450px;
+  right:-160px;
+  bottom:-270px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),
+             0 0 0 90px rgba(255,255,255,.025);
+}
+.bs-cyber .eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.bs-cyber .eyebrow:before {
+  content:"";
+  width:25px;
+  height:2px;
+  background:var(--cyan);
+}
+.bs-cyber .lead {
+  color:#D5E2F5;
+  font-size:18px;
+  line-height:1.85;
+  max-width:700px;
+  margin-bottom:28px;
+}
+.bs-cyber .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  background:var(--blue);
+  color:white!important;
+  padding:15px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 8px 22px rgba(8,120,249,.22);
+}
+.bs-cyber .btn:hover {
+  background:#0065DB;
+  transform:translateY(-2px);
+}
+
+/* Sections and shared elements */
+.bs-cyber .section {width:100%;padding:82px 0}
+.bs-cyber .light {background:var(--pale)}
+.bs-cyber .accent-line {
+  width:46px;
+  height:4px;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  margin-bottom:20px;
+}
+.bs-cyber .kicker {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.bs-cyber .section-intro {
+  max-width:720px;
+  margin-bottom:35px;
+}
+
+/* Introduction */
+.bs-cyber .intro-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+.bs-cyber .panel,
+.bs-cyber .dark-panel {
+  background:linear-gradient(145deg,#101C3A,#203F83);
+  border-radius:16px;
+  padding:36px;
+  box-shadow:0 16px 36px rgba(16,28,58,.12);
+}
+.bs-cyber .panel strong,
+.bs-cyber .dark-panel .label {
+  display:block;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.bs-cyber .panel h3,
+.bs-cyber .dark-panel h3 {
+  color:white;
+  font-size:25px;
+  margin:16px 0;
+}
+.bs-cyber .panel p,
+.bs-cyber .dark-panel p {color:#D5E2F5}
+
+/* Service cards */
+.bs-cyber .grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:35px;
+}
+.bs-cyber .card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid var(--card-accent,#0878F9);
+  border-radius:13px;
+  padding:27px 25px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bs-cyber .card:hover {
+  transform:translateY(-6px);
+  border-color:var(--card-accent,#0878F9);
+  box-shadow:0 15px 30px rgba(16,28,58,.10);
+}
+.bs-cyber .card h3 {
+  transition:color .25s ease;
+}
+.bs-cyber .card:hover h3 {
+  color:var(--card-accent,#0878F9);
+}
+.bs-cyber .number {
+  transition:background .25s ease,color .25s ease,transform .25s ease;
+}
+.bs-cyber .card:hover .number {
+  background:var(--card-accent,#0878F9);
+  color:#fff;
+  transform:scale(1.06);
+}
+.bs-cyber .number {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:43px;
+  height:43px;
+  border-radius:10px;
+  background:var(--number-bg,#EAF3FF);
+  color:var(--card-accent,#0878F9);
+  font-family:'Manrope',sans-serif;
+  font-size:15px;
+  font-weight:800;
+}
+.bs-cyber .card p {font-size:14px;margin:0}
+.bs-cyber .service-list {
+  margin:14px 0 18px;
+  padding-left:19px;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-cyber .service-list li {padding-left:3px;margin:0 0 6px}
+.bs-cyber .service-list li::marker {color:var(--card-accent,#0878F9)}
+.bs-cyber .card .benefit {
+  margin:18px 0 0;
+  padding-top:13px;
+  border-top:1px solid #E5EAF2;
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-cyber .card .benefit strong {
+  color:var(--card-accent,#0878F9);
+  font-weight:700;
+}
+
+/* Approach */
+.bs-cyber .approach-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+.bs-cyber .approach-list {
+  display:grid;
+  gap:14px;
+  margin-top:24px;
+}
+.bs-cyber .approach-item {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.7;
+}
+.bs-cyber .check {
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#E8F4FF;
+  color:var(--blue);
+  border-radius:50%;
+  font-weight:800;
+  font-size:13px;
+}
+.bs-cyber .dark-panel {
+  box-shadow:0 18px 40px rgba(16,28,58,.15);
+}
+.bs-cyber .dark-panel h3 {font-size:27px}
+
+/* Audience */
+.bs-cyber .audience {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.bs-cyber .audience-card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid var(--card-accent,#0878F9);
+  border-radius:12px;
+  padding:28px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bs-cyber .audience-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--card-accent,#0878F9);
+  box-shadow:0 15px 30px rgba(16,28,58,.10);
+}
+.bs-cyber .audience-card h3 {
+  margin-top:0;
+  transition:color .25s ease;
+}
+.bs-cyber .audience-card:hover h3 {color:var(--card-accent,#0878F9)}
+.bs-cyber .audience-card p {font-size:14px;margin:0}
+
+/* Locations */
+.bs-cyber .location-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.bs-cyber .location-card {
+  --location-accent:#0878F9;
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid var(--location-accent);
+  border-radius:13px;
+  padding:28px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bs-cyber .location-card:nth-child(2) {--location-accent:#7954E8}
+.bs-cyber .location-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--location-accent);
+  box-shadow:0 15px 30px rgba(16,28,58,.10);
+}
+.bs-cyber .location-card h3 {
+  margin-top:0;
+  transition:color .25s ease;
+}
+.bs-cyber .location-card:hover h3 {color:var(--location-accent)}
+.bs-cyber .location-tag {
+  display:inline-block;
+  color:#0878F9;
+  background:#EAF3FF;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.bs-cyber .location-note {
+  margin-top:22px;
+  font-size:13px;
+}
+
+/* CTA */
+.bs-cyber .cta {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(101,217,240,.19),transparent 35%),
+    linear-gradient(120deg,#101C3A,#203F83);
+  color:white;
+  text-align:center;
+  padding:68px 30px;
+  border-radius:18px;
+}
+.bs-cyber .cta h2 {
+  color:white;
+  max-width:700px;
+  margin:0 auto 18px;
+}
+.bs-cyber .cta p {
+  color:#D5E2F5;
+  max-width:600px;
+  margin:0 auto 20px;
+}
+
+/* Responsive */
+@media(max-width:850px) {
+  .bs-cyber .intro-grid,
+  .bs-cyber .approach-grid {
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+  .bs-cyber .section {padding:68px 0}
+  .bs-cyber .hero {padding:80px 0}
+}
+@media(max-width:650px) {
+  .bs-cyber .grid,
+  .bs-cyber .audience {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:480px) {
+  .bs-cyber .wrap {padding:0 20px}
+  .bs-cyber .grid,
+  .bs-cyber .audience,
+  .bs-cyber .location-grid {
+    grid-template-columns:1fr;
+  }
+  .bs-cyber .hero {padding:65px 0}
+  .bs-cyber h1 {font-size:39px}
+  .bs-cyber .section {padding:55px 0}
+  .bs-cyber .panel,
+  .bs-cyber .dark-panel {padding:27px}
+  .bs-cyber .cta {padding:48px 22px}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-cyber .card,
+  .bs-cyber .card h3,
+  .bs-cyber .number,
+  .bs-cyber .audience-card,
+  .bs-cyber .audience-card h3,
+  .bs-cyber .location-card,
+  .bs-cyber .location-card h3 {
+    transition:none;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="bs-cyber">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Cybersecurity · Protecting your business</div>
+      <h1>
+        Security that protects your business.
+        <span class="bs-gradient-text">Confidence in every connection.</span>
+      </h1>
+      <p class="lead">
+        Cybersecurity is essential to business resilience.
+        BLUESPHERE IT helps organisations strengthen their
+        security posture, manage technology risks and protect
+        their digital environments.
+      </p>
+      <a class="btn" href="/contact-us/">Discuss Your Security Requirements →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap intro-grid">
+      <div>
+        <div class="accent-line"></div>
+        <div class="kicker">A security-first approach</div>
+        <h2>Cybersecurity built around your business.</h2>
+        <p>
+          Cyber threats continue to evolve, and businesses need
+          more than isolated security products. They need a
+          considered approach to identifying risks, protecting
+          systems and responding to security events.
+        </p>
+        <p>
+          We help organisations understand their security
+          requirements and explore practical solutions to improve
+          protection across their technology environments.
+        </p>
+      </div>
+
+      <div class="panel">
+        <strong>Protect your digital environment</strong>
+        <h3>Stronger security. Greater confidence.</h3>
+        <p>
+          From endpoint protection to vulnerability management,
+          our cybersecurity services focus on helping businesses
+          reduce exposure and strengthen their security practices.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="accent-line"></div>
+        <div class="kicker">Our cybersecurity capabilities</div>
+        <h2>Security solutions for today's business challenges.</h2>
+        <p>
+          Practical security services designed to help protect
+          your users, devices, systems and business information.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card" style="--card-accent:#0878F9;--number-bg:#EAF3FF">
+          <div class="number">01</div>
+          <h3>Endpoint Security &amp; Protection</h3>
+          <p>Administration of endpoint security tools and device protection settings to help safeguard business desktops, laptops and supported endpoints.</p>
+          <ul class="service-list">
+              <li>Microsoft Defender for Endpoint onboarding and configuration support</li>
+              <li>Endpoint antivirus and threat protection policy administration</li>
+              <li>Endpoint detection and response (EDR) alert review</li>
+              <li>Attack surface reduction and device security configuration reviews</li>
+              <li>Endpoint security status and device health checks</li>
+              <li>Investigation and triage of endpoint security alerts</li>
+              <li>Coordination of containment and remediation actions</li>
+              <li>Endpoint protection recommendations and reporting</li>
+          </ul>
+          <p class="benefit">
+            <strong>Business outcome:</strong> More consistent endpoint protection, improved visibility of device security status and a clearer process for investigating and addressing threats.
+          </p>
+        </article>
+
+        <article class="card" style="--card-accent:#18AFC5;--number-bg:#E5F9FC">
+          <div class="number">02</div>
+          <h3>Vulnerability Management</h3>
+          <p>Structured vulnerability management support to identify weaknesses across supported systems, understand exposure and coordinate remediation activities.</p>
+          <ul class="service-list">
+              <li>Vulnerability scanning administration and scheduling support</li>
+              <li>Review of vulnerability findings from supported scanning tools</li>
+              <li>Risk-based prioritisation of vulnerabilities</li>
+              <li>Identification of affected devices, applications and systems</li>
+              <li>Remediation planning and coordination with technical owners</li>
+              <li>Patch and configuration-fix tracking</li>
+              <li>Follow-up reviews to check remediation progress</li>
+              <li>Vulnerability status summaries and reporting</li>
+          </ul>
+          <p class="benefit">
+            <strong>Business outcome:</strong> A clearer view of security weaknesses, better prioritisation of remediation work and improved visibility of progress in reducing exposure.
+          </p>
+        </article>
+
+        <article class="card" style="--card-accent:#7954E8;--number-bg:#F0EBFF">
+          <div class="number">03</div>
+          <h3>Microsoft Security Solutions</h3>
+          <p>Administration and configuration support across Microsoft security technologies, helping businesses make effective use of the security capabilities available in their Microsoft environment.</p>
+          <ul class="service-list">
+              <li>Microsoft Defender portal and security configuration administration</li>
+              <li>Microsoft Defender for Endpoint policy and device protection support</li>
+              <li>Microsoft Defender for Office 365 email security configuration support</li>
+              <li>Microsoft Defender XDR alert and incident review</li>
+              <li>Microsoft Secure Score and security recommendation reviews</li>
+              <li>Microsoft Entra ID security and access configuration support</li>
+              <li>Microsoft Intune security and compliance policy administration</li>
+              <li>Review of available security features against licensing and business needs</li>
+          </ul>
+          <p class="benefit">
+            <strong>Business outcome:</strong> Better use of existing Microsoft security capabilities, more consistent configuration and clearer visibility of security recommendations and settings.
+          </p>
+        </article>
+
+        <article class="card" style="--card-accent:#E47B22;--number-bg:#FFF1E5">
+          <div class="number">04</div>
+          <h3>Email &amp; Identity Security</h3>
+          <p>Security administration for business email, user identities and access controls to help protect communications and reduce the risk of unauthorised account access.</p>
+          <ul class="service-list">
+              <li>Email security policy configuration and review</li>
+              <li>Anti-phishing, anti-spam and email threat protection settings</li>
+              <li>Microsoft 365 mailbox and email security administration</li>
+              <li>Multi-factor authentication (MFA) configuration and support</li>
+              <li>Microsoft Entra ID user, group and access administration</li>
+              <li>Conditional Access policy review and configuration support</li>
+              <li>Suspicious sign-in and account activity review</li>
+              <li>User onboarding, offboarding and access changes</li>
+          </ul>
+          <p class="benefit">
+            <strong>Business outcome:</strong> Stronger protection for business email and user accounts, more controlled access to systems and reduced exposure to common phishing and account-compromise risks.
+          </p>
+        </article>
+
+        <article class="card" style="--card-accent:#269B75;--number-bg:#E6F7F0">
+          <div class="number">05</div>
+          <h3>Security Monitoring &amp; Incident Response</h3>
+          <p>Practical support for reviewing security events, conducting initial triage and coordinating appropriate response activities when suspicious activity is identified.</p>
+          <ul class="service-list">
+              <li>Review of security alerts from supported Microsoft security tools</li>
+              <li>Initial assessment and prioritisation of reported events</li>
+              <li>Collection of relevant alert details and investigation context</li>
+              <li>Basic investigation of affected users, devices and activities</li>
+              <li>Escalation of suspected incidents to designated stakeholders</li>
+              <li>Coordination of agreed containment and remediation actions</li>
+              <li>Incident notes, action tracking and follow-up</li>
+              <li>Engagement with specialist incident response providers when required</li>
+          </ul>
+          <p class="benefit">
+            <strong>Business outcome:</strong> A more organised approach to security events, clearer escalation and communication, and support in engaging specialist expertise when an incident exceeds the agreed service scope.
+          </p>
+        </article>
+
+        <article class="card" style="--card-accent:#203F83;--number-bg:#E9EFFB">
+          <div class="number">06</div>
+          <h3>Security Assessments &amp; Advisory</h3>
+          <p>Reviews of relevant security configurations and practices to identify gaps, understand improvement opportunities and help shape practical security priorities.</p>
+          <ul class="service-list">
+              <li>Review of endpoint protection configuration and coverage</li>
+              <li>Microsoft 365 and Microsoft security posture reviews</li>
+              <li>Identity, authentication and access control reviews</li>
+              <li>Email security configuration assessments</li>
+              <li>Vulnerability management process and status reviews</li>
+              <li>Review of security recommendations and configuration gaps</li>
+              <li>Prioritised improvement recommendations</li>
+              <li>Security improvement planning and progress reviews</li>
+          </ul>
+          <p class="benefit">
+            <strong>Business outcome:</strong> A clearer understanding of your current security posture, prioritised actions to address gaps and a practical basis for planning future security improvements.
+          </p>
+        </article>      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap approach-grid">
+      <div>
+        <div class="accent-line"></div>
+        <div class="kicker">Our approach</div>
+        <h2>Understand risks. Strengthen protection.</h2>
+        <p>
+          Effective cybersecurity starts with understanding
+          your organisation's environment, business priorities
+          and potential exposure.
+        </p>
+
+        <div class="approach-list">
+          <div class="approach-item">
+            <span class="check">✓</span>
+            <span>Understand your existing security environment.</span>
+          </div>
+          <div class="approach-item">
+            <span class="check">✓</span>
+            <span>Identify vulnerabilities and potential security risks.</span>
+          </div>
+          <div class="approach-item">
+            <span class="check">✓</span>
+            <span>Prioritise practical security improvements.</span>
+          </div>
+          <div class="approach-item">
+            <span class="check">✓</span>
+            <span>Support ongoing security improvement and resilience.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dark-panel">
+        <div class="label">Security is an ongoing process</div>
+        <h3>Protection doesn't stop after implementation.</h3>
+        <p>
+          Security requires ongoing attention, regular review
+          and a clear understanding of emerging threats.
+        </p>
+        <p>
+          Our approach focuses on helping businesses build
+          stronger security foundations and maintain them
+          as their technology environments evolve.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="accent-line"></div>
+        <div class="kicker">Who we support</div>
+        <h2>Cybersecurity for organisations of every size.</h2>
+        <p>
+          Security requirements vary across organisations.
+          We aim to help businesses find practical approaches
+          that reflect their technology and operational needs.
+        </p>
+      </div>
+
+      <div class="audience">
+        <div class="audience-card" style="--card-accent:#0878F9">
+          <h3>Small Businesses</h3>
+          <p>Build essential security foundations and improve protection without the complexity of a large internal security team.</p>
+        </div>
+
+        <div class="audience-card" style="--card-accent:#18AFC5">
+          <h3>Growing Organisations</h3>
+          <p>Strengthen security practices as users, devices, systems and business operations expand.</p>
+        </div>
+
+        <div class="audience-card" style="--card-accent:#7954E8">
+          <h3>Professional Services</h3>
+          <p>Help protect business information, workplace technology and access to important systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="accent-line"></div>
+        <div class="kicker">Where we work</div>
+        <h2>Cybersecurity support across Melbourne and Perth.</h2>
+        <p>
+          BLUESPHERE IT works with businesses across our
+          Australian service locations to help strengthen
+          security practices and protect technology environments.
+        </p>
+      </div>
+
+      <div class="location-grid">
+        <div class="location-card">
+          <span class="location-tag">Victoria</span>
+          <h3>Melbourne</h3>
+          <p>Cybersecurity services for businesses across Melbourne and surrounding areas, including security assessments, endpoint protection and vulnerability management.</p>
+        </div>
+
+        <div class="location-card">
+          <span class="location-tag">Western Australia</span>
+          <h3>Perth</h3>
+          <p>Cybersecurity support for organisations across Perth and surrounding areas, with services aligned to business and technology requirements.</p>
+        </div>
+      </div>
+
+      <p class="location-note">
+        Remote service delivery may also be available to businesses
+        elsewhere in Australia, subject to service requirements.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div class="eyebrow">Take the next step</div>
+        <h2>Make cybersecurity part of your business strategy.</h2>
+        <p>
+          Talk to BLUESPHERE IT about your security
+          requirements and opportunities to strengthen
+          your organisation's protection.
+        </p>
+        <a class="btn" href="/contact-us/">Talk to Our Team →</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Management &amp; Maintenance | BLUESPHERE IT</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.bs-network {
+  --navy:#101C3A;
+  --deep:#172B57;
+  --blue:#0878F9;
+  --cyan:#65D9F0;
+  --violet:#A18BFF;
+  --text:#17233D;
+  --muted:#66738A;
+  --pale:#F3F7FC;
+  width:100%;
+  max-width:none;
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+.bs-network * {box-sizing:border-box}
+.bs-network a {transition:all .25s ease}
+.bs-network .wrap {
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.bs-network h1,.bs-network h2,.bs-network h3 {
+  font-family:'Manrope',sans-serif;
+  letter-spacing:-.035em;
+}
+.bs-network h1 {
+  color:#fff;
+  font-size:clamp(40px,5.5vw,66px);
+  font-weight:800;
+  line-height:1.12;
+  max-width:850px;
+  margin:22px 0;
+}
+.bs-network .bs-gradient-text {
+  background:linear-gradient(90deg,#65D9F0 0%,#8BB9F8 50%,#A18BFF 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  display:inline;
+}
+.bs-network h2 {
+  color:var(--navy);
+  font-size:clamp(29px,3.5vw,42px);
+  font-weight:700;
+  line-height:1.2;
+  margin:0 0 18px;
+}
+.bs-network h3 {
+  color:var(--navy);
+  font-size:19px;
+  font-weight:700;
+  line-height:1.4;
+  margin:15px 0 10px;
+}
+.bs-network p {
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.85;
+  margin:0 0 16px;
+}
+.bs-network .hero {
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(101,217,240,.22),transparent 35%),
+    linear-gradient(120deg,#101C3A 0%,#172B57 58%,#203F83 100%);
+  padding:100px 0 90px;
+  overflow:hidden;
+}
+.bs-network .hero:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:450px;
+  height:450px;
+  right:-160px;
+  bottom:-270px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),
+             0 0 0 90px rgba(255,255,255,.025);
+}
+.bs-network .eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.bs-network .eyebrow:before {
+  content:"";
+  width:25px;
+  height:2px;
+  background:var(--cyan);
+}
+.bs-network .lead {
+  color:#D5E2F5;
+  font-size:18px;
+  line-height:1.85;
+  max-width:700px;
+  margin-bottom:28px;
+}
+.bs-network .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--blue);
+  color:white!important;
+  padding:15px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 8px 22px rgba(8,120,249,.22);
+}
+.bs-network .btn:hover {
+  background:#0065DB;
+  transform:translateY(-2px);
+}
+.bs-network .section {padding:78px 0}
+.bs-network .light {background:var(--pale)}
+.bs-network .intro-grid,
+.bs-network .approach-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+.bs-network .accent-line {
+  width:46px;
+  height:4px;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  margin-bottom:20px;
+}
+.bs-network .kicker {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.bs-network .panel,
+.bs-network .dark-panel {
+  background:linear-gradient(145deg,#101C3A,#203F83);
+  border-radius:16px;
+  padding:36px;
+  box-shadow:0 16px 36px rgba(16,28,58,.12);
+}
+.bs-network .panel strong,
+.bs-network .dark-panel .label {
+  display:block;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.bs-network .panel h3,
+.bs-network .dark-panel h3 {
+  color:white;
+  font-size:25px;
+  margin:16px 0;
+}
+.bs-network .panel p,
+.bs-network .dark-panel p {color:#D5E2F5}
+.bs-network .section-intro {
+  max-width:720px;
+  margin-bottom:35px;
+}
+.bs-network .grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:35px;
+}
+.bs-network .card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid var(--card-accent,#0878F9);
+  border-radius:13px;
+  padding:27px 25px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.bs-network .card:hover {
+  transform:translateY(-5px);
+  border-color:var(--card-accent,#0878F9);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-network .card h3 {transition:color .25s ease}
+.bs-network .card:hover h3 {color:var(--card-accent,#0878F9)}
+.bs-network .card .number {transition:background .25s ease,color .25s ease,transform .25s ease}
+.bs-network .card:hover .number {
+  background:var(--card-accent,#0878F9);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.bs-network .number {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:43px;
+  height:43px;
+  border-radius:10px;
+  background:var(--number-bg,#EAF3FF);
+  color:var(--card-accent,#0878F9);
+  font-family:'Manrope',sans-serif;
+  font-size:15px;
+  font-weight:800;
+}
+.bs-network .card p {font-size:14px;margin:0}
+.bs-network .card .service-list {
+  margin:16px 0 18px;
+  padding-left:19px;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-network .card .service-list li {
+  padding-left:3px;
+  margin:0 0 7px;
+}
+.bs-network .card .service-list li::marker {
+  color:var(--card-accent,#0878F9);
+}
+.bs-network .card .business-outcome {
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid #E5EAF2;
+}
+.bs-network .card .business-outcome strong {
+  display:block;
+  color:var(--card-accent,#0878F9);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.35px;
+  margin-bottom:6px;
+}
+.bs-network .card .business-outcome p {
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-network .approach-list {
+  display:grid;
+  gap:14px;
+  margin-top:24px;
+}
+.bs-network .approach-item {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.7;
+}
+.bs-network .check {
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#E8F4FF;
+  color:var(--blue);
+  border-radius:50%;
+  font-weight:800;
+  font-size:13px;
+}
+.bs-network .location-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.bs-network .location-card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid #0878F9;
+  border-radius:13px;
+  padding:28px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bs-network .location-card:first-child {border-top-color:#0878F9}
+.bs-network .location-card:last-child {border-top-color:#7954E8}
+.bs-network .location-card h3 {transition:color .25s ease}
+.bs-network .location-card:first-child:hover h3 {color:#0878F9}
+.bs-network .location-card:last-child:hover h3 {color:#7954E8}
+.bs-network .location-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-network .location-card h3 {margin-top:0}
+.bs-network .location-tag {
+  display:inline-block;
+  color:#0878F9;
+  background:#EAF3FF;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.bs-network .location-note {
+  margin-top:22px;
+  font-size:13px;
+}
+.bs-network .cta {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(101,217,240,.19),transparent 35%),
+    linear-gradient(120deg,#101C3A,#203F83);
+  color:white;
+  text-align:center;
+  padding:68px 30px;
+  border-radius:18px;
+}
+.bs-network .cta h2 {
+  color:white;
+  max-width:700px;
+  margin:0 auto 18px;
+}
+.bs-network .cta p {
+  color:#D5E2F5;
+  max-width:600px;
+  margin:0 auto 20px;
+}
+@media(max-width:800px) {
+  .bs-network .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bs-network .intro-grid,
+  .bs-network .approach-grid {
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+  .bs-network .section {padding:68px 0}
+  .bs-network .hero {padding:80px 0}
+}
+@media(max-width:540px) {
+  .bs-network .wrap {padding:0 19px}
+  .bs-network .grid,
+  .bs-network .location-grid {grid-template-columns:1fr}
+  .bs-network .hero {padding:75px 0 70px}
+  .bs-network h1 {font-size:39px}
+  .bs-network .section {padding:56px 0}
+  .bs-network .panel,
+  .bs-network .dark-panel {padding:27px}
+  .bs-network .cta {padding:48px 22px}
+}
+
+
+/* Network-specific content inside the approved Cloud Solutions design system */
+.bs-network .network-value-panel .label {
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.bs-network .network-value-panel h3 {
+  color:#fff;
+  font-size:25px;
+  margin:0 0 20px;
+}
+.bs-network .network-value-list {
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:14px;
+}
+.bs-network .network-value-list li {
+  position:relative;
+  padding:0 0 13px 17px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  color:#D5E2F5;
+  font-size:13px;
+  line-height:1.65;
+}
+.bs-network .network-value-list li:last-child {
+  padding-bottom:0;
+  border-bottom:0;
+}
+.bs-network .network-value-list li:before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--cyan);
+}
+.bs-network .network-value-list b {
+  display:block;
+  color:#fff;
+  font-size:14px;
+  margin-bottom:3px;
+}
+.bs-network .network-value-list span {
+  display:block;
+  color:#D5E2F5;
+}
+.bs-network .card .number {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:39px;
+  height:39px;
+  margin:0 0 14px;
+  border-radius:9px;
+  background:var(--number-bg,#EAF3FF);
+  color:var(--card-accent,#0878F9);
+  font-size:13px;
+  font-weight:800;
+  transition:background .25s ease,color .25s ease,transform .25s ease;
+}
+.bs-network .card:hover .number {
+  background:var(--card-accent,#0878F9);
+  color:#fff;
+}
+.bs-network .card .business-outcome strong {
+  color:var(--card-accent,#0878F9);
+}
+@media(prefers-reduced-motion:reduce) {
+  .bs-network .card,
+  .bs-network .card h3,
+  .bs-network .card .number,
+  .bs-network .location-card,
+  .bs-network a {transition:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="bs-network">
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Network Management &amp; Maintenance</div>
+    <h1>Reliable networks.<br><span class="bs-gradient-text">Secure connectivity.</span></h1>
+    <p class="lead">Keep your business connected with practical network management, routine maintenance and technical support from BLUESPHERE IT.</p>
+    <a class="btn" href="/contact-us/">Discuss Your Network Requirements →</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap intro-grid">
+    <div>
+      <div class="accent-line"></div>
+      <div class="kicker">Why network management matters</div>
+      <h2>Keep your business connected, productive and protected.</h2>
+      <p>Your network connects employees, devices, applications, cloud services and business systems. If it is unreliable or poorly maintained, everyday work can be disrupted by slow performance, unexpected outages and avoidable security weaknesses.</p>
+      <p>Proactive network management helps maintain dependable connectivity, keep supported equipment up to date, improve visibility of network health and identify issues before they become larger problems. BLUESPHERE IT provides practical administration, routine maintenance and coordinated technical support aligned with your business requirements.</p>
+    </div>
+    <div class="dark-panel network-value-panel">
+      <div class="label">The value of proactive network management</div>
+      <h3>A reliable network supports every part of your business.</h3>
+      <ul class="network-value-list">
+        <li><b>Business continuity</b><span>Reduce avoidable disruption through planned maintenance and timely issue investigation.</span></li>
+        <li><b>Performance and productivity</b><span>Maintain dependable connectivity for people, devices and business applications.</span></li>
+        <li><b>Security and stability</b><span>Keep supported network equipment maintained and configurations appropriately managed.</span></li>
+        <li><b>Visibility and control</b><span>Improve awareness of device status, network health and maintenance requirements.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap">
+    <div class="section-intro">
+      <div class="accent-line"></div>
+      <div class="kicker">Our network capabilities</div>
+      <h2>Keep your network running smoothly.</h2>
+      <p>Your network is the foundation of your business technology. We help maintain its reliability, support day-to-day operations and identify issues before they become bigger problems.</p>
+    </div>
+    <div class="grid">
+      <div class="card" style="--card-accent:#0878F9;--number-bg:#EAF3FF">
+          <div class="number">01</div>
+          <h3>Firmware &amp; Security Patching</h3>
+          <p>Planned maintenance and administration of supported network equipment to keep device software current, address known security issues and maintain a consistent network environment.</p>
+          <ul class="service-list">
+              <li>Review firmware and software versions across supported routers, switches, firewalls and wireless access points</li>
+              <li>Identify relevant vendor firmware and security updates</li>
+              <li>Assess update requirements, compatibility and potential service impact</li>
+              <li>Schedule and coordinate approved firmware and security updates</li>
+              <li>Back up configurations before planned maintenance where supported</li>
+              <li>Implement approved updates within agreed maintenance windows</li>
+              <li>Perform post-update checks on device availability and key network functions</li>
+              <li>Record update activity, exceptions and recommended follow-up actions</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>Better-maintained network devices, reduced exposure to known vulnerabilities and a controlled update process that helps minimise avoidable disruption.</p>
+          </div>
+        </div>
+<div class="card" style="--card-accent:#18AFC5;--number-bg:#E5F9FC">
+          <div class="number">02</div>
+          <h3>Network Health Monitoring</h3>
+          <p>Ongoing visibility of supported network devices and connectivity indicators to help identify availability issues, performance changes and emerging faults.</p>
+          <ul class="service-list">
+              <li>Monitor agreed routers, switches, firewalls and wireless access points</li>
+              <li>Check availability and uptime of supported network devices</li>
+              <li>Monitor interface status, bandwidth utilisation and device health indicators where available</li>
+              <li>Review connectivity, latency and packet-loss alerts where supported</li>
+              <li>Identify unusual utilisation trends and recurring network events</li>
+              <li>Review, assess and prioritise reported alerts</li>
+              <li>Escalate and coordinate faults with internet or specialist service providers</li>
+              <li>Provide periodic network health summaries and follow-up recommendations</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>Earlier awareness of network faults and performance concerns, clearer visibility of network health and better-informed maintenance and capacity decisions.</p>
+          </div>
+        </div>
+<div class="card" style="--card-accent:#7954E8;--number-bg:#F0EBFF">
+          <div class="number">03</div>
+          <h3>Firewall Maintenance</h3>
+          <p>Routine administration and maintenance of supported firewalls to help manage network access, maintain approved security settings and keep configurations documented.</p>
+          <ul class="service-list">
+              <li>Review firewall status, software versions and available security updates</li>
+              <li>Administer approved firewall configuration changes</li>
+              <li>Create, modify and remove firewall rules following approval</li>
+              <li>Review rules for relevance, duplication and obsolete access</li>
+              <li>Support network address translation (NAT) and port-forwarding changes</li>
+              <li>Review VPN connectivity and supported remote-access settings</li>
+              <li>Back up configurations and document approved changes</li>
+              <li>Conduct basic firewall log and alert reviews, escalating specialist issues</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>More controlled network access, better-documented firewall configurations and a consistent process for making and reviewing network security changes.</p>
+          </div>
+        </div>
+<div class="card" style="--card-accent:#E47B22;--number-bg:#FFF1E5">
+          <div class="number">04</div>
+          <h3>Switch Management</h3>
+          <p>Administration of supported network switches and wired connectivity to help maintain reliable connections between business devices, servers and network services.</p>
+          <ul class="service-list">
+              <li>Review switch inventory and basic configurations</li>
+              <li>Activate, deactivate and configure switch ports</li>
+              <li>Support VLAN creation, modification and assignment</li>
+              <li>Review switch port status, errors and connectivity issues</li>
+              <li>Support trunk and access port configuration changes</li>
+              <li>Check Power over Ethernet (PoE) ports and connected devices where applicable</li>
+              <li>Coordinate firmware maintenance and configuration backups</li>
+              <li>Document switch settings, port assignments and approved changes</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>More organised wired network administration, clearer visibility of connected devices and port configurations, and faster resolution of common switching issues.</p>
+          </div>
+        </div>
+<div class="card" style="--card-accent:#269B75;--number-bg:#E6F7F0">
+          <div class="number">05</div>
+          <h3>Wi-Fi Administration</h3>
+          <p>Administration and support for supported business wireless networks, helping maintain dependable Wi-Fi access for employees, visitors and business devices.</p>
+          <ul class="service-list">
+              <li>Review wireless access point inventory and configurations</li>
+              <li>Create and administer approved business and guest SSIDs</li>
+              <li>Manage Wi-Fi passwords, authentication and access settings</li>
+              <li>Review wireless coverage, signal strength and connectivity complaints</li>
+              <li>Support wireless channel and basic radio-setting adjustments</li>
+              <li>Configure and periodically review guest Wi-Fi access</li>
+              <li>Check wireless device status, firmware and availability</li>
+              <li>Troubleshoot common Wi-Fi connection and performance issues</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>More consistent wireless access, better control over business and guest connectivity and improved visibility of common Wi-Fi coverage and performance issues.</p>
+          </div>
+        </div>
+<div class="card" style="--card-accent:#203F83;--number-bg:#E9EFFB">
+          <div class="number">06</div>
+          <h3>Network Troubleshooting</h3>
+          <p>Structured investigation of common wired, wireless and internet connectivity issues across supported network devices and services.</p>
+          <ul class="service-list">
+              <li>Assess reported network and internet connectivity problems</li>
+              <li>Troubleshoot LAN, WAN, Wi-Fi and device-to-network connectivity</li>
+              <li>Perform basic IP addressing, DHCP, DNS and gateway checks</li>
+              <li>Review device status, interface errors and relevant network logs</li>
+              <li>Investigate intermittent disconnections, slow connections and access issues</li>
+              <li>Identify affected users, devices, locations and network services</li>
+              <li>Document findings, actions taken and outstanding issues</li>
+              <li>Coordinate escalation to ISPs, vendors or specialist network providers when required</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>A clearer and more consistent approach to resolving network issues, less time spent diagnosing recurring problems and better coordination when external or specialist support is required.</p>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap approach-grid">
+    <div>
+      <div class="accent-line"></div>
+      <div class="kicker">Our approach</div>
+      <h2>A practical approach to reliable network management.</h2>
+      <p>We focus on keeping supported network environments maintained, documented and aligned with your business requirements.</p>
+      <div class="approach-list">
+        <div class="approach-item"><span class="check">✓</span><span>Scheduled maintenance and firmware updates.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Approved configuration changes.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Device inventory and configuration documentation.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Agreed network availability and health checks.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Issue investigation and escalation.</span></div>
+        <div class="approach-item"><span class="check">✓</span><span>Recommendations for future improvements.</span></div>
+      </div>
+    </div>
+    <div class="dark-panel">
+      <div class="label">Clear service boundaries</div>
+      <h3>Maintenance focused on supported network environments.</h3>
+      <p>Our standard network maintenance service focuses on supported devices and agreed administration tasks. Complex network redesigns, structured cabling, major installations and advanced routing projects are assessed separately and may be delivered with specialist partners.</p>
+      <p>Maintenance activities are planned around agreed change windows, approvals, configuration backups and rollback arrangements where appropriate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap">
+    <div class="section-intro">
+      <div class="accent-line"></div>
+      <div class="kicker">Who we support</div>
+      <h2>Network maintenance for growing businesses.</h2>
+      <p>Network support for organisations that need dependable connectivity without the complexity of managing every technology task in-house.</p>
+    </div>
+    <div class="grid">
+      <div class="card" style="--card-accent:#0878F9"><h3>Small &amp; Medium Businesses</h3><p>Reliable connectivity and practical support for everyday business operations.</p></div>
+      <div class="card" style="--card-accent:#18AFC5"><h3>Professional Services</h3><p>Network administration for offices that rely on secure access to business systems and cloud applications.</p></div>
+      <div class="card" style="--card-accent:#7954E8"><h3>Growing Organisations</h3><p>Structured maintenance and network support as teams, devices and business requirements expand.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-intro">
+      <div class="accent-line"></div>
+      <div class="kicker">Where we work</div>
+      <h2>Network support across Melbourne and Perth.</h2>
+      <p>BLUESPHERE IT supports businesses across our Australian service locations with practical network maintenance and administration.</p>
+    </div>
+    <div class="location-grid">
+      <div class="location-card">
+        <span class="location-tag">Victoria</span>
+        <h3>Melbourne</h3>
+        <p>Network maintenance and connectivity support for businesses across Melbourne and surrounding areas.</p>
+      </div>
+      <div class="location-card">
+        <span class="location-tag">Western Australia</span>
+        <h3>Perth</h3>
+        <p>Network administration and maintenance support for organisations across Perth and surrounding areas.</p>
+      </div>
+    </div>
+    <p class="location-note">Remote service delivery may also be available to businesses elsewhere in Australia, subject to service requirements.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <div class="eyebrow">Keep your business connected</div>
+      <h2>Let's make your network more reliable.</h2>
+      <p>Talk to BLUESPHERE IT about your network environment, maintenance requirements and ongoing support needs.</p>
+      <a class="btn" href="/contact-us/">Contact Our Team →</a>
+    </div>
+  </div>
+</section>
+</div>
+</body>
+</html>

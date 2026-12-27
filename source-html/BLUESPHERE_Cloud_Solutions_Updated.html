@@ -1,0 +1,658 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.bs-cloud {
+  --navy:#101C3A;
+  --deep:#172B57;
+  --blue:#0878F9;
+  --cyan:#65D9F0;
+  --violet:#A18BFF;
+  --text:#17233D;
+  --muted:#66738A;
+  --pale:#F3F7FC;
+  width:100%;
+  max-width:none;
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+.bs-cloud * {box-sizing:border-box}
+.bs-cloud a {transition:all .25s ease}
+.bs-cloud .wrap {
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.bs-cloud h1,.bs-cloud h2,.bs-cloud h3 {
+  font-family:'Manrope',sans-serif;
+  letter-spacing:-.035em;
+}
+.bs-cloud h1 {
+  color:#fff;
+  font-size:clamp(40px,5.5vw,66px);
+  font-weight:800;
+  line-height:1.12;
+  max-width:850px;
+  margin:22px 0;
+}
+.bs-cloud .bs-gradient-text {
+  background:linear-gradient(90deg,#65D9F0 0%,#8BB9F8 50%,#A18BFF 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  display:inline;
+}
+.bs-cloud h2 {
+  color:var(--navy);
+  font-size:clamp(29px,3.5vw,42px);
+  font-weight:700;
+  line-height:1.2;
+  margin:0 0 18px;
+}
+.bs-cloud h3 {
+  color:var(--navy);
+  font-size:19px;
+  font-weight:700;
+  line-height:1.4;
+  margin:15px 0 10px;
+}
+.bs-cloud p {
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.85;
+  margin:0 0 16px;
+}
+.bs-cloud .hero {
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(101,217,240,.22),transparent 35%),
+    linear-gradient(120deg,#101C3A 0%,#172B57 58%,#203F83 100%);
+  padding:100px 0 90px;
+  overflow:hidden;
+}
+.bs-cloud .hero:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:450px;
+  height:450px;
+  right:-160px;
+  bottom:-270px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),
+             0 0 0 90px rgba(255,255,255,.025);
+}
+.bs-cloud .eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.bs-cloud .eyebrow:before {
+  content:"";
+  width:25px;
+  height:2px;
+  background:var(--cyan);
+}
+.bs-cloud .lead {
+  color:#D5E2F5;
+  font-size:18px;
+  line-height:1.85;
+  max-width:700px;
+  margin-bottom:28px;
+}
+.bs-cloud .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--blue);
+  color:white!important;
+  padding:15px 25px;
+  border-radius:7px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 8px 22px rgba(8,120,249,.22);
+}
+.bs-cloud .btn:hover {
+  background:#0065DB;
+  transform:translateY(-2px);
+}
+.bs-cloud .section {padding:78px 0}
+.bs-cloud .light {background:var(--pale)}
+.bs-cloud .intro-grid,
+.bs-cloud .approach-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+.bs-cloud .accent-line {
+  width:46px;
+  height:4px;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  margin-bottom:20px;
+}
+.bs-cloud .kicker {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+.bs-cloud .panel,
+.bs-cloud .dark-panel {
+  background:linear-gradient(145deg,#101C3A,#203F83);
+  border-radius:16px;
+  padding:36px;
+  box-shadow:0 16px 36px rgba(16,28,58,.12);
+}
+.bs-cloud .panel strong,
+.bs-cloud .dark-panel .label {
+  display:block;
+  color:#65D9F0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.bs-cloud .panel h3,
+.bs-cloud .dark-panel h3 {
+  color:white;
+  font-size:25px;
+  margin:16px 0;
+}
+.bs-cloud .panel p,
+.bs-cloud .dark-panel p {color:#D5E2F5}
+.bs-cloud .section-intro {
+  max-width:720px;
+  margin-bottom:35px;
+}
+.bs-cloud .grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:35px;
+}
+.bs-cloud .card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid var(--card-accent,#0878F9);
+  border-radius:13px;
+  padding:27px 25px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.bs-cloud .card:hover {
+  transform:translateY(-5px);
+  border-color:var(--card-accent,#0878F9);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-cloud .card h3 {transition:color .25s ease}
+.bs-cloud .card:hover h3 {color:var(--card-accent,#0878F9)}
+.bs-cloud .card .number {transition:background .25s ease,color .25s ease,transform .25s ease}
+.bs-cloud .card:hover .number {
+  background:var(--card-accent,#0878F9);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.bs-cloud .number {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:43px;
+  height:43px;
+  border-radius:10px;
+  background:var(--number-bg,#EAF3FF);
+  color:var(--card-accent,#0878F9);
+  font-family:'Manrope',sans-serif;
+  font-size:15px;
+  font-weight:800;
+}
+.bs-cloud .card p {font-size:14px;margin:0}
+.bs-cloud .card .service-list {
+  margin:16px 0 18px;
+  padding-left:19px;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-cloud .card .service-list li {
+  padding-left:3px;
+  margin:0 0 7px;
+}
+.bs-cloud .card .service-list li::marker {
+  color:var(--card-accent,#0878F9);
+}
+.bs-cloud .card .business-outcome {
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid #E5EAF2;
+}
+.bs-cloud .card .business-outcome strong {
+  display:block;
+  color:var(--card-accent,#0878F9);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.35px;
+  margin-bottom:6px;
+}
+.bs-cloud .card .business-outcome p {
+  font-size:13.5px;
+  line-height:1.7;
+}
+.bs-cloud .approach-list {
+  display:grid;
+  gap:14px;
+  margin-top:24px;
+}
+.bs-cloud .approach-item {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.7;
+}
+.bs-cloud .check {
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#E8F4FF;
+  color:var(--blue);
+  border-radius:50%;
+  font-weight:800;
+  font-size:13px;
+}
+.bs-cloud .location-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.bs-cloud .location-card {
+  background:white;
+  border:1px solid #E5EAF2;
+  border-top:3px solid #0878F9;
+  border-radius:13px;
+  padding:28px;
+  box-shadow:0 5px 18px rgba(16,28,58,.035);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bs-cloud .location-card:first-child {border-top-color:#0878F9}
+.bs-cloud .location-card:last-child {border-top-color:#7954E8}
+.bs-cloud .location-card h3 {transition:color .25s ease}
+.bs-cloud .location-card:first-child:hover h3 {color:#0878F9}
+.bs-cloud .location-card:last-child:hover h3 {color:#7954E8}
+.bs-cloud .location-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 14px 32px rgba(16,28,58,.09);
+}
+.bs-cloud .location-card h3 {margin-top:0}
+.bs-cloud .location-tag {
+  display:inline-block;
+  color:#0878F9;
+  background:#EAF3FF;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.bs-cloud .location-note {
+  margin-top:22px;
+  font-size:13px;
+}
+.bs-cloud .cta {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(101,217,240,.19),transparent 35%),
+    linear-gradient(120deg,#101C3A,#203F83);
+  color:white;
+  text-align:center;
+  padding:68px 30px;
+  border-radius:18px;
+}
+.bs-cloud .cta h2 {
+  color:white;
+  max-width:700px;
+  margin:0 auto 18px;
+}
+.bs-cloud .cta p {
+  color:#D5E2F5;
+  max-width:600px;
+  margin:0 auto 20px;
+}
+@media(max-width:800px) {
+  .bs-cloud .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bs-cloud .intro-grid,
+  .bs-cloud .approach-grid {
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+  .bs-cloud .section {padding:68px 0}
+  .bs-cloud .hero {padding:80px 0}
+}
+@media(max-width:540px) {
+  .bs-cloud .wrap {padding:0 19px}
+  .bs-cloud .grid,
+  .bs-cloud .location-grid {grid-template-columns:1fr}
+  .bs-cloud .hero {padding:75px 0 70px}
+  .bs-cloud h1 {font-size:39px}
+  .bs-cloud .section {padding:56px 0}
+  .bs-cloud .panel,
+  .bs-cloud .dark-panel {padding:27px}
+  .bs-cloud .cta {padding:48px 22px}
+}
+</style>
+
+<div class="bs-cloud">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Cloud Solutions · Modern workplace</div>
+      <h1>
+        Cloud technology that moves your business forward.
+        <span class="bs-gradient-text">Work smarter. Grow faster.</span>
+      </h1>
+      <p class="lead">
+        Modern cloud technology helps businesses work securely,
+        collaborate effectively and adapt as they grow.
+        BLUESPHERE IT helps organisations make the most of
+        cloud and modern workplace solutions.
+      </p>
+      <a class="btn" href="/contact-us/">Discuss Your Cloud Requirements →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap intro-grid">
+      <div>
+        <div class="accent-line"></div>
+        <div class="kicker">Modern cloud technology</div>
+        <h2>Technology that works wherever your business does.</h2>
+        <p>
+          Cloud solutions can help organisations improve
+          collaboration, simplify IT management and provide
+          more flexible access to business applications.
+        </p>
+        <p>
+          We help businesses assess their cloud requirements,
+          plan technology improvements and manage their
+          transition towards modern workplace environments.
+        </p>
+      </div>
+      <div class="panel">
+        <strong>Connected. Flexible. Secure.</strong>
+        <h3>Make your technology work better for your people.</h3>
+        <p>
+          From Microsoft 365 administration to cloud migration
+          and identity management, we focus on practical
+          solutions aligned with your business needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="accent-line"></div>
+        <div class="kicker">Our cloud capabilities</div>
+        <h2>Cloud solutions for a modern workplace.</h2>
+        <p>
+          Technology services designed to help your organisation
+          connect, collaborate and manage its digital environment.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card" style="--card-accent:#0878F9;--number-bg:#EAF3FF">
+          <div class="number">01</div>
+          <h3>Microsoft 365 Solutions</h3>
+          <p>Configuration and ongoing support for Microsoft 365 applications and services, helping your team use the tools needed for everyday communication, collaboration and productivity.</p>
+          <ul class="service-list">
+            <li>Microsoft 365 tenant setup and baseline configuration support</li>
+            <li>User, group and licence administration</li>
+            <li>Exchange Online, SharePoint Online and OneDrive administration</li>
+            <li>Microsoft Teams setup, configuration and user support</li>
+            <li>Microsoft 365 service settings and policy reviews</li>
+            <li>Mailbox creation, shared mailbox and distribution group management</li>
+            <li>Microsoft 365 issue troubleshooting and service request support</li>
+            <li>Review of licence allocation and available service features</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>A more consistently managed Microsoft 365 environment, smoother day-to-day collaboration and better visibility of user access, service settings and licence usage.</p>
+          </div>
+        </div>
+
+        <div class="card" style="--card-accent:#18AFC5;--number-bg:#E5F9FC">
+          <div class="number">02</div>
+          <h3>Cloud Migration</h3>
+          <p>Planning and practical assistance for moving suitable business data, applications and workloads from existing environments to cloud platforms.</p>
+          <ul class="service-list">
+            <li>Review of current infrastructure, applications and migration requirements</li>
+            <li>Identification of workloads and data suitable for cloud migration</li>
+            <li>Migration readiness, dependency and impact assessments</li>
+            <li>Migration planning, sequencing and implementation coordination</li>
+            <li>Microsoft 365 email and file migration assistance</li>
+            <li>Data transfer planning and migration validation support</li>
+            <li>User communication, change planning and post-migration support</li>
+            <li>Coordination with cloud platform or specialist providers where required</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>A more structured transition to cloud services, reduced disruption through planned migration activities and clearer understanding of dependencies, responsibilities and post-migration tasks.</p>
+          </div>
+        </div>
+
+        <div class="card" style="--card-accent:#7954E8;--number-bg:#F0EBFF">
+          <div class="number">03</div>
+          <h3>Microsoft Azure</h3>
+          <p>Support for planning, configuring and administering Microsoft Azure services in line with your organisation's infrastructure requirements and operational needs.</p>
+          <ul class="service-list">
+            <li>Review of Azure environment, subscriptions and resource organisation</li>
+            <li>Azure virtual machine administration support</li>
+            <li>Virtual network and connectivity configuration assistance</li>
+            <li>Azure storage account and resource configuration support</li>
+            <li>Azure monitoring, alerts and resource health review</li>
+            <li>Role-based access control (RBAC) and permissions administration</li>
+            <li>Azure backup and recovery configuration coordination</li>
+            <li>Azure resource usage and cost visibility reviews</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>A better-organised Azure environment, improved visibility of cloud resources and access, and more informed decisions about infrastructure configuration and ongoing cloud consumption.</p>
+          </div>
+        </div>
+
+        <div class="card" style="--card-accent:#E47B22;--number-bg:#FFF1E5">
+          <div class="number">04</div>
+          <h3>Identity &amp; Access Management</h3>
+          <p>Management of user identities, authentication methods and access permissions across Microsoft 365, Azure and supported business applications.</p>
+          <ul class="service-list">
+            <li>Microsoft Entra ID user and group administration</li>
+            <li>User onboarding, role changes and offboarding</li>
+            <li>Multi-factor authentication (MFA) setup and support</li>
+            <li>Conditional Access policy review and configuration assistance</li>
+            <li>Single sign-on (SSO) setup support for supported applications</li>
+            <li>Role-based access and permissions reviews</li>
+            <li>Guest user and external access administration</li>
+            <li>Sign-in issue troubleshooting and access-related support</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>More controlled access to business systems, consistent identity administration and reduced risk from inappropriate, outdated or unnecessary user permissions.</p>
+          </div>
+        </div>
+
+        <div class="card" style="--card-accent:#269B75;--number-bg:#E6F7F0">
+          <div class="number">05</div>
+          <h3>Cloud Security</h3>
+          <p>Practical security configuration and review for cloud services, helping protect business data, user accounts and access to cloud-based applications.</p>
+          <ul class="service-list">
+            <li>Review of Microsoft 365 and Azure security configuration</li>
+            <li>Security baseline and recommended-setting reviews</li>
+            <li>MFA and Conditional Access configuration support</li>
+            <li>Microsoft Defender security feature administration where licensed</li>
+            <li>Secure external sharing and collaboration setting reviews</li>
+            <li>Review of administrative roles and privileged access</li>
+            <li>Security alerts and recommendations review</li>
+            <li>Coordination of remediation actions for identified configuration gaps</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>Improved visibility of cloud security settings, more consistent protection of accounts and information, and a prioritised approach to addressing configuration gaps.</p>
+          </div>
+        </div>
+
+        <div class="card" style="--card-accent:#203F83;--number-bg:#E9EFFB">
+          <div class="number">06</div>
+          <h3>Cloud Administration</h3>
+          <p>Ongoing administration and operational support for cloud-based business services, helping keep configurations, users and service settings aligned with changing business needs.</p>
+          <ul class="service-list">
+            <li>Routine administration of supported cloud platforms and services</li>
+            <li>User, group, mailbox and permission changes</li>
+            <li>Cloud service configuration and settings maintenance</li>
+            <li>Monitoring of service health and relevant notifications</li>
+            <li>Troubleshooting cloud application and access issues</li>
+            <li>Coordination of service requests with cloud vendors</li>
+            <li>Review of subscriptions, licences and resource utilisation</li>
+            <li>Documentation of key configurations and administrative changes</li>
+          </ul>
+          <div class="business-outcome">
+            <strong>Customer business outcome</strong>
+            <p>More reliable day-to-day management of cloud services, clearer ownership of routine administration and better awareness of service issues, configuration changes and ongoing usage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap approach-grid">
+      <div>
+        <div class="accent-line"></div>
+        <div class="kicker">Our approach</div>
+        <h2>A practical path to cloud adoption.</h2>
+        <p>
+          Every organisation has different requirements.
+          We focus on understanding your current environment
+          before recommending a suitable cloud approach.
+        </p>
+        <div class="approach-list">
+          <div class="approach-item"><span class="check">✓</span><span>Understand existing systems and business requirements.</span></div>
+          <div class="approach-item"><span class="check">✓</span><span>Identify suitable cloud opportunities and dependencies.</span></div>
+          <div class="approach-item"><span class="check">✓</span><span>Plan migrations, implementation activities and change requirements.</span></div>
+          <div class="approach-item"><span class="check">✓</span><span>Support ongoing administration, security reviews and improvement.</span></div>
+        </div>
+      </div>
+      <div class="dark-panel">
+        <div class="label">Built around your business</div>
+        <h3>Cloud adoption with a clear purpose.</h3>
+        <p>
+          Moving to the cloud should solve business challenges,
+          not introduce unnecessary complexity.
+        </p>
+        <p>
+          Our focus is on practical technology decisions,
+          considered implementation and ongoing management.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="accent-line"></div>
+        <div class="kicker">Who we support</div>
+        <h2>Cloud solutions for growing organisations.</h2>
+        <p>
+          Whether you're modernising existing systems or
+          establishing a cloud environment, the right
+          technology should support the way your business works.
+        </p>
+      </div>
+      <div class="grid">
+        <div class="card" style="--card-accent:#0878F9">
+          <h3>Small Businesses</h3>
+          <p>Access modern collaboration and productivity tools without unnecessary infrastructure complexity.</p>
+        </div>
+        <div class="card" style="--card-accent:#18AFC5">
+          <h3>Growing Organisations</h3>
+          <p>Build flexible technology environments that can adapt to changing business requirements.</p>
+        </div>
+        <div class="card" style="--card-accent:#7954E8">
+          <h3>Professional Services</h3>
+          <p>Support secure access to business applications and collaboration across teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-intro">
+        <div class="accent-line"></div>
+        <div class="kicker">Where we work</div>
+        <h2>Cloud support across Melbourne and Perth.</h2>
+        <p>
+          BLUESPHERE IT supports businesses with cloud and
+          modern workplace services across our Australian
+          service locations.
+        </p>
+      </div>
+      <div class="location-grid">
+        <div class="location-card">
+          <span class="location-tag">Victoria</span>
+          <h3>Melbourne</h3>
+          <p>Cloud solutions, Microsoft 365 support and technology services for businesses across Melbourne and surrounding areas.</p>
+        </div>
+        <div class="location-card">
+          <span class="location-tag">Western Australia</span>
+          <h3>Perth</h3>
+          <p>Cloud and modern workplace support for organisations across Perth and surrounding areas.</p>
+        </div>
+      </div>
+      <p class="location-note">
+        Remote service delivery may also be available to businesses
+        elsewhere in Australia, subject to service requirements.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div class="eyebrow">Let's modernise your workplace</div>
+        <h2>Ready to make more of the cloud?</h2>
+        <p>
+          Talk to BLUESPHERE IT about your cloud requirements
+          and how modern technology can support your organisation.
+        </p>
+        <a class="btn" href="/contact-us/">Talk to Our Team →</a>
+      </div>
+    </div>
+  </section>
+
+</div>
