@@ -16,6 +16,10 @@ A custom-coded static site. No WordPress, no framework, nothing loaded from othe
 python3 build/build.py
 ```
 
+## Live preview site
+
+https://bluesphereit.pages.dev is a Cloudflare Pages project that republishes on every push to `claude/confident-newton-wr5klm`. Build command: empty. Build output directory: `site`. If Cloudflare says the project is disconnected from Git, check that the "Cloudflare Workers and Pages" app at https://github.com/settings/installations can access this repository, then push again. Pages serves the site only; the enquiry form needs the Worker setup below.
+
 ## Put it online (Cloudflare)
 
 ```bash
