@@ -1,4 +1,5 @@
 /*
+  X-Robots-Tag: noindex
   Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-ILbcIuLlMrXkGzQpy4zEj8ZC57lwB7eJhcUSDnWayc4='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff

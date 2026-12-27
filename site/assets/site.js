@@ -42,6 +42,7 @@ $$('.form,.slate,.ticks,dl,.line').forEach(b => [...b.children].forEach((c, k) =
 // Scroll: returning menu, photo drift, colour fill
 $$('.chips span').forEach(c => c.style.setProperty('--d', c.dataset.d));
 const stairs = still ? [] : $$('.cards,.shots,.facts.four,.cells,.stage ul').map(u => { u.classList.add('stair'); const top = []; [...u.children].forEach(c => { const n = top.filter(x => Math.abs(x.offsetTop - c.offsetTop) < 4).length; c.style.setProperty('--col', u.matches('.cells') ? 0 : n); top.push(c); }); return u; });
+const hero = $('.hero'), mark = $('.mark');
 const moving = [...$$('[data-drift]').map(p => [$('img', p), p, p.dataset.drift === 'top']), ...$$('.chips').map(c => [c, c.parentNode, false])];
 let y0 = scrollY, queued = false;
 const frame = () => {
@@ -49,12 +50,37 @@ const frame = () => {
   if (stuck !== bar.classList.contains('stuck')) { bar.classList.add('still'); bar.classList.toggle('stuck', stuck); bar.classList.remove('back'); bar.offsetWidth; bar.classList.remove('still'); }
   if (Math.abs(y - y0) > 6) { bar.classList.toggle('back', y < y0 || nav.classList.contains('open') || bar.contains(document.activeElement)); if (y > y0 && !small.matches && !drop.contains(document.activeElement)) toggle(drop, more, false); y0 = y; }
   if (!still) moving.forEach(([m, box, top]) => { const r = box.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) m.style.setProperty('--p', (top ? -r.top / r.height : (r.top + r.height / 2 - H / 2) / (H / 2 + r.height / 2)).toFixed(3)); });
+  if (!still && hero && !small.matches) { const v = Math.min(1, Math.max(0, y / hero.offsetHeight)); hero.style.setProperty('--p', v.toFixed(3)); hero.style.setProperty('--away', 90); }
+  if (!still && mark) { const r = mark.getBoundingClientRect(); mark.style.setProperty('--rise', Math.min(1, Math.max(0, (r.top + r.height - H) / (r.height * 1.6) + .35)).toFixed(3)); }
   stairs.forEach(u => { const r = u.getBoundingClientRect(); if (r.top < H * 1.3 && r.bottom > 0) u.style.setProperty('--st', (52 * (1 - Math.min(1, Math.max(0, (H - r.top) / (H * .72))))).toFixed(1)); });
   if (fill) { const r = fill.getBoundingClientRect(), seen = (H * .85 - r.top) / (H * .45); lit.forEach((w, i) => w.classList.toggle('lit', still || seen > (i + .5) / lit.length)); }
 };
 const tick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
 addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); frame();
 bar.addEventListener('focusin', () => bar.classList.add('back'));
+
+// Glide scrolling for a mouse wheel or trackpad. Touch, keyboard, zoom and scrolling boxes keep their normal behaviour
+if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let at = scrollY, to = at, last = 0, run = 0;
+  const end = () => { cancelAnimationFrame(run); run = 0; };
+  const step = t => {
+    if (Math.abs(scrollY - at) > 3) return end(); // something else moved the page
+    at += (to - at) * (1 - Math.exp(-Math.min(50, Math.max(8, t - last)) / 125)); last = t;
+    if (Math.abs(to - at) < .5) at = to;
+    scrollTo({ top: at, behavior: 'instant' });
+    if (at === to) run = 0; else run = requestAnimationFrame(step);
+  };
+  const inner = e => { for (let n = e.target; n && n !== document.body && n.nodeType === 1; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; };
+  addEventListener('wheel', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || inner(e)) return;
+    e.preventDefault();
+    if (!run) { at = to = scrollY; last = performance.now(); }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    to = Math.max(0, Math.min(max, to + e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight : 1)));
+    if (!run) run = requestAnimationFrame(step);
+  }, { passive: false });
+  addEventListener('keydown', end); addEventListener('pointerdown', end);
+}
 
 // Reveal on scroll
 const io = still ? { observe: n => n.classList.add('in') } : new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });

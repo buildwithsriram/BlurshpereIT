@@ -201,7 +201,7 @@ def others(slug):
     pick = [(n + d) % 7 for d in (1, 2, 3)]
     short = short_copy()
     cards = ''.join(
-        f'<li><a href="/{SERVICES[k][0]}/"><span class="photo">{img(SERVICES[k][2], "", "(max-width:900px) 82vw, 430px")}</span><h3>{esc(short[k][0])}</h3><p>{esc(short[k][1])}</p></a></li>' for k in pick)
+        f'<li><a href="/{SERVICES[k][0]}/"><span class="photo" data-drift>{img(SERVICES[k][2], "", "(max-width:900px) 82vw, 430px")}</span><h3>{esc(short[k][0])}</h3><p>{esc(short[k][1])}</p></a></li>' for k in pick)
     return (f'<section class="more-svc"><div class="wrap"><div class="head"><div><h2>Our Services</h2></div><div><a class="go" href="/services/">Explore Our Services <span class="arr" aria-hidden="true">→</span></a></div></div><ul class="shots">{cards}</ul></div></section>')
 
 
@@ -225,7 +225,7 @@ def service_page(slug, name, photo, alt, _):
 
 def hero_split(t, photo, alt):
     return (f'<section class="top-split"><div class="wrap"><div class="say">{tag(get(t, "tag"))}<div><h1>{tone(get(t, "h1"))}</h1><p class="lead">{rich(get(t, "p"))}</p><div class="acts">{"".join(btn(l, "" if k == 0 else "line-btn") for k, l in enumerate(every(t, "link")))}</div></div></div>'
-            f'<div class="photo">{img(photo, alt, "(max-width:900px) 92vw, 560px", lazy=False)}</div></div></section>')
+            f'<div class="photo" data-drift>{img(photo, alt, "(max-width:900px) 92vw, 560px", lazy=False)}</div></div></section>')
 
 
 def sub_at(t):
@@ -338,7 +338,7 @@ def services_page():
         t, href = get(i, 'link')
         s = next(s for s in SERVICES if f'/{s[0]}/' == href)
         rows.append(f'<details name="service"{" open" if n == 0 else ""}><summary><span class="n">{get(i, "num")}</span><h3>{esc(get(i, "h3"))}</h3><p>{rich(get(i, "p"))}</p><i class="pm" aria-hidden="true"></i></summary>'
-                    f'<div class="in3"><div>{bullets(get(i, "ul"))}<a class="go" href="{href}">{arrow(t)}</a></div><div class="photo">{img(s[2], s[3], "(max-width:900px) 92vw, 440px")}</div></div></details>')
+                    f'<div class="in3"><div>{bullets(get(i, "ul"))}<a class="go" href="{href}">{arrow(t)}</a></div><div class="photo" data-drift>{img(s[2], s[3], "(max-width:900px) 92vw, 440px")}</div></div></details>')
     out.append(f'<section class="caps paper0"><div class="wrap">{head(intro)}<div class="acc">{"".join(rows)}</div></div></section>')
     intro, items = split_items(S[2])
     arts = (0, 1, 5)
@@ -351,7 +351,7 @@ def services_page():
 def about():
     S = parse('about-us')
     h = S[0]
-    out = [f'<section class="trio"><div class="photo">{img("cta", "Two colleagues looking at a laptop together", "(max-width:900px) 50vw, 32vw", lazy=False)}</div><div class="mid"><div class="cap">{tag(get(h, "tag"))}</div><div><h1>{tone(get(h, "h1"))}</h1><p class="lead">{rich(get(h, "p"))}</p>{btn(get(h, "link"), "white")}</div><p class="ends" aria-hidden="true"><span>Melbourne</span><span>Perth</span></p></div><div class="photo">{img("about-b", "Desk seen from above with a laptop, two monitors and code on screen", "(max-width:900px) 50vw, 32vw", lazy=False)}</div></section>']
+    out = [f'<section class="trio"><div class="photo" data-drift>{img("cta", "Two colleagues looking at a laptop together", "(max-width:900px) 50vw, 32vw", lazy=False)}</div><div class="mid"><div class="cap">{tag(get(h, "tag"))}</div><div><h1>{tone(get(h, "h1"))}</h1><p class="lead">{rich(get(h, "p"))}</p>{btn(get(h, "link"), "white")}</div><p class="ends" aria-hidden="true"><span>Melbourne</span><span>Perth</span></p></div><div class="photo" data-drift>{img("about-b", "Desk seen from above with a laptop, two monitors and code on screen", "(max-width:900px) 50vw, 32vw", lazy=False)}</div></section>']
     t = S[1]
     ps = every(t, 'p')
     m = re.fullmatch(r'\*\*(.+?)\*\* (.*)', ps[-1])
@@ -509,8 +509,9 @@ def main():
 
     sha = base64.b64encode(hashlib.sha256(INLINE.encode()).digest()).decode()
     csp = f"default-src 'none'; script-src 'self' 'sha256-{sha}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    noindex = '' if CFG['url'] else '  X-Robots-Tag: noindex\n'  # kept out of search until the final address is set
     (SITE / '_headers').write_text(f'''/*
-  Content-Security-Policy: {csp}
+{noindex}  Content-Security-Policy: {csp}
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
