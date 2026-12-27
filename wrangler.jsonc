@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bluesphere-it",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [{ "name": "EMAIL" }],
+  // Where enquiries go. ENQUIRY_FROM must use a domain set up in Cloudflare Email Service.
+  "vars": { "ENQUIRY_TO": "", "ENQUIRY_FROM": "" },
+  "observability": { "enabled": true }
+}

@@ -1,6 +1,6 @@
 # BLUESPHERE IT: business summary and sitemap
 
-Scope: design-only revamp. Page copy stays exactly as supplied. No design decisions are made here.
+Scope: design-only revamp. Page copy stays exactly as supplied. See `README.md` for building and publishing.
 
 ## 1. The business
 
@@ -26,7 +26,7 @@ Home  /
 │   ├── 01 Managed IT Services                    /managed-it-services/
 │   ├── 02 Cybersecurity                          /cybersecurity/
 │   ├── 03 Cloud Solutions                        /cloud-solutions/
-│   ├── 04 Network Management & Maintenance       /network-management-maintenance/  (URL to confirm)
+│   ├── 04 Network Management & Maintenance       /network-management-maintenance/  (old /network-infrastructure/ redirects here)
 │   ├── 05 Business Continuity & Disaster Recovery /business-continuity/
 │   ├── 06 IT Consulting                          /it-consulting/
 │   └── 07 Managed Intelligence Provider (MIP)    /managed-intelligence-provider/
@@ -34,7 +34,7 @@ Home  /
 └── Contact Us  /contact-us/
 ```
 
-Supporting pages with no copy supplied: Privacy Policy, 404, form confirmation.
+Supporting pages: 404 and form confirmation (short functional wording). Privacy Policy and Terms appear once their text is supplied.
 
 ### Navigation
 
@@ -72,23 +72,27 @@ Copy for each page is in `content/`; the original HTML is in `source-html/`.
 
 The 11 pages therefore need five templates: Home, Services, About Us, Contact Us and one shared service page.
 
-## 4. To resolve
+## 4. Status
 
 **Needed from the business**
 
-1. **Network page URL.** Home and Services link to `/network-infrastructure/`; About Us links to `/network-management-maintenance/`. Choose one and redirect the other.
-2. **Contact email.** The page still reads "Replace this with your business email address".
-3. **Contact form.** Still a placeholder. Needs a destination address and confirmation message.
-4. **Contact location.** Lists Melbourne only, while the rest of the site says Melbourne and Perth. Confirm whether that is intentional.
-5. **Privacy Policy.** None supplied, and the form will collect personal details.
+1. **Contact email**, both to show on the page and to receive enquiries. The supplied page still reads "Replace this with your business email address".
+2. **Privacy Policy and Terms.** None supplied, and the form collects personal details.
+3. **Contact location.** The Contact copy lists Melbourne only, while the rest of the site says Melbourne and Perth. Kept as supplied.
+4. **Original logo file.** The current one was taken from a screen recording of the existing site.
+5. **Final web address**, for the sitemap, canonical links and share previews.
 
-**Link changes to approve (no copy changes)**
+**Link changes made (no copy changes)**
 
-6. Home's "Explore Our Services" button goes to `/managed-it-services/`; it should go to `/services/`. No supplied page links to `/services/`.
-7. The 7 service cards on Contact Us have no links.
+6. The network page is `/network-management-maintenance/`; `/network-infrastructure/` redirects to it.
+7. Home's "Explore Our Services" goes to `/services/` (it pointed to `/managed-it-services/`).
+8. The 7 service areas on Contact Us link to their pages.
+
+**Added wording (not supplied by the business)**
+
+9. Form labels, form messages, the 404 page and the enquiry-sent page.
 
 **Worth knowing**
 
-8. "Managed Intelligence Provider" is also used in the IT industry for AI-focused services. Here it means cost and value review, so the design should make that clear early.
-9. The supplied copy has no testimonials, case studies, certifications, team details or phone number.
-10. The live site was not reviewed. Its header, footer, menu, images and any extra pages still need checking against this sitemap.
+10. "Managed Intelligence Provider" is also used in the IT industry for AI-focused services. Here it means cost and value review.
+11. The supplied copy has no testimonials, case studies, certifications, team details or phone number, so none appear.
